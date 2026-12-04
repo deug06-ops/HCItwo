@@ -96,6 +96,15 @@ body{background:var(--bg)}
 .mrow .v{margin-left:auto;color:var(--sub);font-size:13px;display:flex;align-items:center;gap:4px}
 .mgroup{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .mgroup .mrow{border-radius:0}
+.screen.tut{position:absolute;inset:0;min-height:0!important;z-index:9;display:none;pointer-events:none}
+.screen.tut.on{display:block}
+.tut-spot{position:absolute;border-radius:16px;box-shadow:0 0 0 2px #fff,0 0 0 9999px rgba(43,34,54,.62);transition:all .2s}
+.tut-card{position:absolute;left:16px;right:16px;background:var(--surface);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 12px 30px rgba(0,0,0,.25);pointer-events:auto}
+.tut-card .r{display:flex;gap:8px;font-size:13px;line-height:1.5}
+.tut-card .r b{flex-shrink:0;color:var(--main)}
+.tut-card .r span{color:var(--sub)}
+.tut-foot{display:flex;align-items:center;justify-content:space-between;margin-top:2px}
+.tut-foot a.skip{font-size:13px;color:var(--sub);min-height:44px;display:flex;align-items:center;padding:0 4px}
 .term{border:0;background:none;padding:0;font:inherit;color:var(--main);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 </style></head><body>
 <button id="idx">화면 목록</button><div id="list"></div>
@@ -634,6 +643,24 @@ function appRender(){
 }
 function appOpen(i){const p=APP.posts[i];if(p.sample)q32Sample();else q32Mine(p,false)}
 appRender();
+</script>
+<section class="screen tut" id="1.2" data-name="튜토리얼 1/3 · 앱 구성" data-over="2.0" data-target='[id="2.0"] .tabbar' data-place="above"><div class="tut-spot"></div><div class="tut-card"><span class="badge" style="align-self:flex-start">튜토리얼 1 / 3</span><b style="font-size:17px">아래 메뉴로 다섯 곳을 오가요</b><div style="display:flex;flex-direction:column;gap:6px"><div class="r"><b>홈</b><span>이번 주 매거진: 연애·몸·관계 이야기 (전문가 감수)</span></div><div class="r"><b>커뮤니티</b><span>익명으로 묻고 또래의 경험을 들어요</span></div><div class="r"><b>AI Q&amp;A</b><span>언니 AI에게 바로, 전문가에게 1:1로 물어요</span></div><div class="r"><b>사전</b><span>어려운 말을 쉬운 말로 찾아봐요</span></div><div class="r"><b>마이페이지</b><span>내 글, 매거진 북마크, 문의하기를 모아 봐요</span></div></div><div class="tut-foot"><a href="#1.2-3" class="skip">건너뛰기</a><a href="#1.2-2" class="btn" style="width:auto;padding:0 22px">다음</a></div></div></section>
+<section class="screen tut" id="1.2-2" data-name="튜토리얼 2/3 · 어디에 물어볼까" data-over="2.0" data-target='[id="2.0"] .grid2' data-place="below"><div class="tut-spot"></div><div class="tut-card"><span class="badge" style="align-self:flex-start">튜토리얼 2 / 3</span><b style="font-size:17px">이럴 땐 여기에 물어봐요</b><div style="display:flex;flex-direction:column;gap:6px"><div class="r"><b>또래 경험</b><span>"다들 이런 적 있어요?" → 커뮤니티</span></div><div class="r"><b>바로 답</b><span>24시간 언니 AI → AI Q&amp;A</span></div><div class="r"><b>몸·건강 걱정</b><span>전문가에게 1:1 → AI Q&amp;A</span></div></div><span class="meta" style="font-size:12px;line-height:1.5">커뮤니티에 건강 고민을 쓰면 등록 전에 AI가 전문가를 권해요.</span><div class="tut-foot"><a href="#1.2-3" class="skip">건너뛰기</a><a href="#1.2-3" class="btn" style="width:auto;padding:0 22px">다음</a></div></div></section>
+<section class="screen tut" id="1.2-3" data-name="튜토리얼 3/3 · 주의사항" data-over="3.2" data-target='[id="3.2"] .topbar .act' data-place="below"><div class="tut-spot"></div><div class="tut-card"><span class="badge" style="align-self:flex-start">튜토리얼 3 / 3</span><b style="font-size:17px">이런 글을 보면 신고해 주세요</b><div style="display:flex;flex-direction:column;gap:6px"><div class="r"><b>검열</b><span>부적절한 글·사진은 AI 검열로 올라가지 않아요</span></div><div class="r"><b>신고</b><span>사진을 첨부해 신고할 수 있어요. 검토 후 승인되면 작성자는 이용이 정지돼요</span></div><div class="r"><b>익명</b><span>모든 활동은 닉네임 없이 "익명"으로 보여요</span></div></div><div class="tut-foot"><span></span><a href="#2.0" class="btn" style="width:auto;padding:0 22px" onclick="toast('이제 시작해요!')">시작하기</a></div></div></section>
+<script>
+{
+  function tutPlace(){
+    const t=document.querySelector('.screen.tut.on');if(!t)return;
+    const base=document.getElementById(t.dataset.over);if(base)base.scrollTop=0;
+    if(t.id==='1.2-3'&&typeof q32Sample==='function')q32Sample();
+    const el=document.querySelector(t.dataset.target),dev=document.querySelector('.device');if(!el||!dev)return;
+    const d=dev.getBoundingClientRect(),r=el.getBoundingClientRect(),pad=6;
+    const spot=t.querySelector('.tut-spot'),card=t.querySelector('.tut-card');
+    Object.assign(spot.style,{left:(r.left-d.left-pad)+'px',top:(r.top-d.top-pad)+'px',width:(r.width+pad*2)+'px',height:(r.height+pad*2)+'px'});
+    if(t.dataset.place==='above'){card.style.top='auto';card.style.bottom=(d.bottom-r.top+pad+12)+'px'}else{card.style.bottom='auto';card.style.top=(r.bottom-d.top+pad+12)+'px'}
+  }
+  addEventListener('hashchange',()=>setTimeout(tutPlace,30));addEventListener('load',()=>setTimeout(tutPlace,30));addEventListener('resize',tutPlace);
+}
 </script>
 <!-- 화면 끝 -->
 </div>

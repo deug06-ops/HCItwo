@@ -96,7 +96,7 @@ body{background:var(--bg)}
 .mrow .v{margin-left:auto;color:var(--sub);font-size:13px;display:flex;align-items:center;gap:4px}
 .mgroup{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .mgroup .mrow{border-radius:0}
-.screen.tut{position:absolute;inset:0;min-height:0!important;z-index:9;display:none;pointer-events:none}
+.screen.tut{position:absolute;inset:0;min-height:0!important;z-index:9;display:none;pointer-events:auto;touch-action:none;overscroll-behavior:contain}
 .screen.tut.on{display:block}
 .tut-spot{position:absolute;border-radius:16px;box-shadow:0 0 0 2px #fff,0 0 0 9999px rgba(43,34,54,.62);transition:all .2s}
 .tut-card{position:absolute;left:16px;right:16px;background:var(--surface);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 12px 30px rgba(0,0,0,.25);pointer-events:auto}
@@ -648,16 +648,32 @@ appRender();
 <section class="screen tut" id="1.2-3" data-name="튜토리얼 3/3 · 주의사항" data-over="3.2" data-target='[id="3.2"] .topbar .act' data-place="below"><div class="tut-spot"></div><div class="tut-card"><span class="badge" style="align-self:flex-start">튜토리얼 3 / 3</span><b style="font-size:17px">이런 글을 보면 신고해 주세요</b><div style="display:flex;flex-direction:column;gap:6px"><div class="r"><b>검열</b><span>부적절한 글·사진은 AI 검열로 올라가지 않아요</span></div><div class="r"><b>신고</b><span>사진을 첨부해 신고할 수 있어요. 검토 후 승인되면 작성자는 이용이 정지돼요</span></div><div class="r"><b>익명</b><span>모든 활동은 닉네임 없이 "익명"으로 보여요</span></div></div><div class="tut-foot"><span></span><a href="#2.0" class="btn" style="width:auto;padding:0 22px" onclick="toast('이제 시작해요!')">시작하기</a></div></div></section>
 <script>
 {
+  let tutBase=null;
+  function tutUnlock(){document.documentElement.style.overflow='';document.body.style.overflow='';if(tutBase){tutBase.style.overflow='';tutBase=null}}
   function tutPlace(){
-    const t=document.querySelector('.screen.tut.on');if(!t)return;
-    const base=document.getElementById(t.dataset.over);if(base)base.scrollTop=0;
+    const t=document.querySelector('.screen.tut.on');
+    if(!t){tutUnlock();return}
+    const base=document.getElementById(t.dataset.over);
+    if(tutBase&&tutBase!==base)tutBase.style.overflow='';
+    if(base){base.scrollTop=0;base.style.overflow='hidden';tutBase=base}
     if(t.id==='1.2-3'&&typeof q32Sample==='function')q32Sample();
     const el=document.querySelector(t.dataset.target),dev=document.querySelector('.device');if(!el||!dev)return;
-    const d=dev.getBoundingClientRect(),r=el.getBoundingClientRect(),pad=6;
+    document.documentElement.style.overflow='';document.body.style.overflow='';
+    let r=el.getBoundingClientRect();
+    if(r.bottom>innerHeight)window.scrollBy(0,r.bottom-innerHeight+8);
+    r=el.getBoundingClientRect();if(r.top<0)window.scrollBy(0,r.top-8);
+    document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden';
+    const d=dev.getBoundingClientRect();r=el.getBoundingClientRect();const pad=6,gap=12;
     const spot=t.querySelector('.tut-spot'),card=t.querySelector('.tut-card');
     Object.assign(spot.style,{left:(r.left-d.left-pad)+'px',top:(r.top-d.top-pad)+'px',width:(r.width+pad*2)+'px',height:(r.height+pad*2)+'px'});
-    if(t.dataset.place==='above'){card.style.top='auto';card.style.bottom=(d.bottom-r.top+pad+12)+'px'}else{card.style.bottom='auto';card.style.top=(r.bottom-d.top+pad+12)+'px'}
+    const visTop=Math.max(0,-d.top)+8,visBot=Math.min(d.height,innerHeight-d.top)-8,ch=card.offsetHeight;
+    const below=r.bottom-d.top+pad+gap,above=r.top-d.top-pad-gap-ch;
+    let top=t.dataset.place==='above'?above:below;
+    if(top+ch>visBot)top=above>=visTop?above:visBot-ch;
+    if(top<visTop)top=below+ch<=visBot?below:visTop;
+    card.style.bottom='auto';card.style.top=top+'px';
   }
+  document.querySelectorAll('.screen.tut').forEach(t=>{['wheel','touchmove'].forEach(ev=>t.addEventListener(ev,e=>{if(!e.target.closest('.tut-card'))e.preventDefault()},{passive:false}))});
   addEventListener('hashchange',()=>setTimeout(tutPlace,30));addEventListener('load',()=>setTimeout(tutPlace,30));addEventListener('resize',tutPlace);
 }
 </script>

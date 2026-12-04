@@ -6,8 +6,6 @@
 .device{width:390px;max-width:100%;min-height:780px;margin:24px auto;background:var(--bg-grad);border-radius:28px;box-shadow:0 8px 30px rgba(0,0,0,.12);overflow:hidden;position:relative}
 .screen{display:none;min-height:780px}.screen.on{display:block}
 #toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;transition:.2s;pointer-events:none}#toast.on{opacity:1}
-#idx{position:fixed;right:16px;top:16px;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
-#list{position:fixed;right:16px;top:56px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;display:none;max-height:70vh;overflow:auto;min-width:200px}#list.on{display:block}#list a{display:block;padding:6px 8px;color:var(--text);text-decoration:none;font-size:14px;border-radius:8px}#list a:hover{background:#f2f2f5}
 /* 공통 부품 스타일은 여기 아래에 */
 [hidden]{display:none!important}
 a{color:inherit;text-decoration:none}
@@ -52,7 +50,7 @@ a.card:active{background:#FBF8FC}
 .row .btn{padding:0 12px;white-space:nowrap}
 .screen.has-tab.on{height:780px;overflow-y:auto}
 .ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-.ph{background:var(--ph);color:var(--sub);font-size:12px;display:flex;align-items:center;justify-content:center;text-align:center}
+.ph{background:linear-gradient(135deg,#F7E6E5,#ECE5F4);color:var(--sub);font-size:12px;display:flex;align-items:center;justify-content:center;text-align:center}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .seg{display:flex;background:var(--mute);border-radius:999px;padding:4px;gap:4px}
 .seg button{flex:1;min-height:44px;border:0;border-radius:999px;background:none;font-size:15px;font-weight:600;color:var(--sub);cursor:pointer}
@@ -81,10 +79,7 @@ body{background:var(--bg)}
 .chatwrap{height:100dvh!important}
 .screen .wrap[style*="min-height:780px"]{min-height:100dvh!important}
 .tabbar{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
-#idx,#list{display:none!important}
 }
-.state-bar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:10px 12px;border-top:1px dashed var(--line);background:#fff}
-.state-bar button{font-size:12px;min-height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--sub)}
 .screen.sheet{position:absolute;inset:0;min-height:0!important;z-index:7;display:none;background:rgba(43,34,54,.45)}
 .screen.sheet.on{display:flex;align-items:flex-end}
 .sheet-box{background:var(--surface);border-radius:24px 24px 0 0;padding:20px 20px 24px;width:100%;display:flex;flex-direction:column;gap:12px;animation:up .22s ease-out}
@@ -107,7 +102,6 @@ body{background:var(--bg)}
 .tut-foot a.skip{font-size:13px;color:var(--sub);min-height:44px;display:flex;align-items:center;padding:0 4px}
 .term{border:0;background:none;padding:0;font:inherit;color:var(--main);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 </style></head><body>
-<button id="idx">화면 목록</button><div id="list"></div>
 <div class="device">
 <!-- 화면은 여기에 하나씩 추가: <section class="screen" id="1.0" data-name="홈"> ... </section> -->
 <section class="screen" id="0.0" data-name="로고 (첫 화면)">
@@ -119,7 +113,7 @@ body{background:var(--bg)}
 <section class="screen has-tab" id="2.0" data-name="홈 · 매거진 허브">
   <div class="wrap">
     <div style="display:flex;align-items:center;justify-content:space-between">
-      <div style="display:flex;align-items:center;gap:8px"><span style="width:26px;height:26px;border-radius:50%;background:var(--grad)"></span><b style="font-size:15px">서비스명</b><span class="badge mute">가제</span></div>
+      <div style="display:flex;align-items:center;gap:8px"><span style="width:26px;height:26px;border-radius:50%;background:var(--grad)"></span><b style="font-size:16px;color:#B48FC4;letter-spacing:-.01em">있잖아</b></div>
       <a href="#6.0" aria-label="마이페이지" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin:-8px -10px -8px 0;border-radius:12px"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a>
     </div>
     <div style="display:flex;flex-direction:column;gap:4px">
@@ -135,11 +129,11 @@ body{background:var(--bg)}
     <div style="display:flex;flex-direction:column;gap:10px">
       <div style="display:flex;align-items:center;justify-content:space-between"><h2 class="h2">이번 주 매거진</h2><a href="#2.2" class="meta" style="min-height:44px;display:flex;align-items:center">더보기</a></div>
       <a href="#2.1" onclick="openArt('소개팅, 썸… 어디까지 진도 나가야 할까?')" class="card" style="padding:0;overflow:hidden;gap:0">
-        <div class="ph" data-hero="1" style="height:140px">아티클 대표 이미지</div>
+        <div class="ph" data-hero="1" style="height:140px"></div>
         <div style="padding:14px 16px;display:flex;flex-direction:column;gap:6px"><span class="badge" style="align-self:flex-start">연애와 관계</span><b style="font-size:15px;line-height:1.45">소개팅, 썸… 어디까지 진도 나가야 할까?</b><span class="badge ok" style="align-self:flex-start">전문가 검수</span></div>
       </a>
-      <a href="#2.1" onclick="openArt('생리통, 참지 말고 이렇게 관리해봐')" class="card" style="flex-direction:row;align-items:center;gap:12px"><div class="ph" style="width:64px;height:64px;border-radius:12px;flex-shrink:0">이미지</div><div style="display:flex;flex-direction:column;gap:6px"><span class="badge" style="align-self:flex-start">생리·생리통</span><b style="font-size:15px;line-height:1.4">생리통, 참지 말고 이렇게 관리해봐</b></div></a>
-      <a href="#2.1" onclick="openArt('피임, 처음이라 헷갈린다면 이것부터')" class="card" style="flex-direction:row;align-items:center;gap:12px"><div class="ph" style="width:64px;height:64px;border-radius:12px;flex-shrink:0">이미지</div><div style="display:flex;flex-direction:column;gap:6px"><span class="badge" style="align-self:flex-start">기초 성지식</span><b style="font-size:15px;line-height:1.4">피임, 처음이라 헷갈린다면 이것부터</b></div></a>
+      <a href="#2.1" onclick="openArt('생리통, 참지 말고 이렇게 관리해봐')" class="card" style="flex-direction:row;align-items:center;gap:12px"><div class="ph" style="width:64px;height:64px;border-radius:12px;flex-shrink:0"></div><div style="display:flex;flex-direction:column;gap:6px"><span class="badge" style="align-self:flex-start">생리·생리통</span><b style="font-size:15px;line-height:1.4">생리통, 참지 말고 이렇게 관리해봐</b></div></a>
+      <a href="#2.1" onclick="openArt('피임, 처음이라 헷갈린다면 이것부터')" class="card" style="flex-direction:row;align-items:center;gap:12px"><div class="ph" style="width:64px;height:64px;border-radius:12px;flex-shrink:0"></div><div style="display:flex;flex-direction:column;gap:6px"><span class="badge" style="align-self:flex-start">기초 성지식</span><b style="font-size:15px;line-height:1.4">피임, 처음이라 헷갈린다면 이것부터</b></div></a>
     </div>
   </div>
   <nav class="tabbar">
@@ -152,7 +146,7 @@ body{background:var(--bg)}
 </section>
 <section class="screen has-tab" id="3.0" data-name="커뮤니티 · 질문 피드">
   <div class="wrap" style="gap:14px;padding-bottom:168px">
-    <div style="display:flex;align-items:center;justify-content:space-between;min-height:44px"><h1 class="h2">커뮤니티</h1><span style="width:28px;height:28px;border-radius:50%;background:var(--ph)"></span></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;min-height:44px"><h1 class="h2">커뮤니티</h1></div>
     <div class="seg" role="tablist">
       <button class="on" role="tab" aria-selected="true">만 14~18세</button>
       <button role="tab" aria-selected="false" onclick="toast('만 19세 이상만 들어갈 수 있어요')" style="color:var(--sub)"><svg class="ico" viewBox="0 0 24 24" style="width:14px;height:14px;vertical-align:-2px;margin-right:4px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>만 19세 이상</button>
@@ -205,17 +199,11 @@ body{background:var(--bg)}
       <p class="err" id="q31Err" hidden style="margin:0"></p>
     </div>
     <div style="display:flex;align-items:center;gap:12px">
-      <button onclick="toast('사진 고르기 (프로토타입에서는 생략)')" style="width:64px;height:64px;border:1.5px dashed var(--line);border-radius:14px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;color:var(--sub)"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg><span style="font-size:12px">사진 0/3</span></button>
+      <button onclick="toast('사진 앨범이 열려요')" style="width:64px;height:64px;border:1.5px dashed var(--line);border-radius:14px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;color:var(--sub)"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg><span style="font-size:12px">사진 0/3</span></button>
       <span class="meta" style="line-height:1.5">사진을 첨부할 수 있어요.<br>부적절한 글·사진은 검열을 거쳐 올라가지 않아요.</span>
     </div>
     <div class="notice" style="background:var(--accent-soft);color:var(--accent)"><span>병원·건강처럼 전문가 확인이 필요한 내용이면, 등록을 누를 때 AI가 먼저 알려드려요. 전문가에게 묻기를 고르면 내용이 그대로 옮겨지고, 확인·수정한 뒤 등록하면 돼요.</span></div>
     <button class="btn" onclick="q31Submit()">익명으로 질문하기</button>
-  </div>
-  <div class="state-bar">
-    <button onclick="q31Demo('empty')">입력 빠짐 보기</button>
-    <button onclick="q31Demo('bad')">부적절한 글 보기</button>
-    <button onclick="q31Demo('expert')">전문가 안내 보기</button>
-    <button onclick="q31Demo('first')">첫 등록 보기</button>
   </div>
   <div class="dim" id="q31Dim">
     <div class="dialog">
@@ -268,7 +256,7 @@ body{background:var(--bg)}
       <p class="err" id="q42Err" hidden style="margin:0">질문 내용을 적어주세요.</p>
       <span class="meta" style="font-size:12px">미리 채워진 질문이에요 · 고쳐서 보낼 수 있어요</span>
       <div style="display:flex;align-items:center;gap:10px">
-        <button onclick="toast('사진 고르기 (프로토타입에서는 생략)')" aria-label="사진 첨부" style="width:48px;height:48px;flex-shrink:0;border:1.5px dashed var(--line);border-radius:14px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;color:var(--sub)"><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg><span style="font-size:12px">0/3</span></button>
+        <button onclick="toast('사진 앨범이 열려요')" aria-label="사진 첨부" style="width:48px;height:48px;flex-shrink:0;border:1.5px dashed var(--line);border-radius:14px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;color:var(--sub)"><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg><span style="font-size:12px">0/3</span></button>
         <button class="btn" onclick="q42Send()">전문가에게 보내기</button>
       </div>
     </div>
@@ -278,11 +266,6 @@ body{background:var(--bg)}
         <div class="row"><button class="btn line" onclick="document.getElementById('q42Dim').classList.remove('on')">계속 쓰기</button><button class="btn" onclick="document.getElementById('q42Dim').classList.remove('on');goBack('4.0')">나가기</button></div>
       </div>
     </div>
-  </div>
-  <div class="state-bar">
-    <button onclick="q42Demo('empty')">내용 지움 보기</button>
-    <button onclick="q42Demo('ai')">언니 AI에서 왔을 때</button>
-    <button onclick="q42Demo('reply')">전문가 답변 온 모습</button>
   </div>
   <script>
   const q42Init=document.getElementById('q42Chat').innerHTML;
@@ -303,7 +286,7 @@ body{background:var(--bg)}
     const ta=document.getElementById('q42Text');
     if(k==='empty'){ta.value='';q42Send()}
     if(k==='ai'){document.getElementById('q42From').textContent='언니 AI 대화에서 옮겨왔어요 (질문 부분만)';ta.value='생리 전에 감정 기복이 너무 심한데, 병원에 가봐야 할 정도인지 궁금해요.'}
-    if(k==='reply'){if(!document.getElementById('q42Box').hidden)q42Send();q42Add('<div style="display:flex;gap:8px;align-items:flex-start"><span style="width:30px;height:30px;border-radius:50%;background:var(--grad);flex-shrink:0"></span><div style="display:flex;flex-direction:column;gap:4px;max-width:84%"><span class="badge ok" style="align-self:flex-start">산부인과 전문의 (예시)</span><div class="bubble you" style="max-width:100%">많이 힘들었겠어요. 진통제를 먹어도 일상이 어려울 정도라면 진료를 받아보는 게 좋아요. 언제부터 그랬는지 적어 가면 상담이 수월해요.</div></div></div>')}
+    if(k==='reply'){if(!document.getElementById('q42Box').hidden)q42Send();q42Add('<div style="display:flex;gap:8px;align-items:flex-start"><span style="width:30px;height:30px;border-radius:50%;background:var(--grad);flex-shrink:0"></span><div style="display:flex;flex-direction:column;gap:4px;max-width:84%"><span class="badge ok" style="align-self:flex-start">산부인과 전문의</span><div class="bubble you" style="max-width:100%">많이 힘들었겠어요. 진통제를 먹어도 일상이 어려울 정도라면 진료를 받아보는 게 좋아요. 언제부터 그랬는지 적어 가면 상담이 수월해요.</div></div></div>')}
   }
   </script>
 </section>
@@ -349,10 +332,6 @@ body{background:var(--bg)}
       <span class="meta" style="font-size:12px">댓글도 AI 검수를 거쳐 올라가요 · 모두 "익명"으로 보여요</span>
     </div>
   </div>
-  <div class="state-bar">
-    <button onclick="q32State(false)">댓글 없을 때 보기</button>
-    <button onclick="q32State(true)">댓글 있는 모습 보기</button>
-  </div>
   <script>
   let q32N=3;
   function q32Like(b,n){const on=b.classList.toggle('on');b.textContent=(on?'♥':'♡')+' 좋아요 '+(n+(on?1:0));if(on)toast('좋아요를 눌렀어요')}
@@ -378,7 +357,7 @@ body{background:var(--bg)}
 </section>
 <section class="screen" id="1.0" data-name="온보딩 · 본인인증">
   <div class="wrap" style="min-height:780px;gap:22px;padding-top:24px">
-    <div style="display:flex;align-items:center;gap:8px"><span style="width:26px;height:26px;border-radius:50%;background:var(--grad)"></span><b style="font-size:15px">서비스명</b><span class="badge mute">가제</span></div>
+    <div style="display:flex;align-items:center;gap:8px"><span style="width:26px;height:26px;border-radius:50%;background:var(--grad)"></span><b style="font-size:16px;color:#B48FC4;letter-spacing:-.01em">있잖아</b></div>
     <div style="display:flex;flex-direction:column;gap:8px;padding-top:24px">
       <h1 class="h1">먼저,<br>본인인증을 해주세요</h1>
       <p class="meta" style="margin:0;font-size:15px;line-height:1.6">인증한 나이에 맞는 안전한 공간으로 안내해드릴게요. 활동은 모두 익명이에요.</p>
@@ -392,16 +371,12 @@ body{background:var(--bg)}
       <div class="notice"><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px;margin-top:1px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>인증은 나이 확인에만 써요.</b><br>이름·전화번호는 다른 사용자에게 절대 보이지 않고, 활동은 모두 익명으로 표시돼요.</span></div>
       <div style="display:flex;align-items:center">
         <button id="q10Agree" aria-pressed="false" onclick="q10Toggle()" style="flex:1;min-height:44px;display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;cursor:pointer;text-align:left;font-size:13px;color:var(--text)"><span id="q10Box" style="width:22px;height:22px;border-radius:7px;border:1.5px solid var(--line);background:var(--surface);display:flex;align-items:center;justify-content:center;flex-shrink:0"></span>(필수) 이용약관·개인정보 처리방침에 동의해요</button>
-        <button class="act" style="text-decoration:underline" onclick="toast('약관 전문 (프로토타입에서는 생략)')">보기</button>
+        <button class="act" style="text-decoration:underline" onclick="toast('이용약관·개인정보 처리방침 전문이 열려요')">보기</button>
       </div>
       <button class="btn" id="q10Btn" disabled onclick="q10Verify()">휴대폰으로 본인인증하기</button>
       <p class="err" id="q10Err" hidden style="margin:0;text-align:center"></p>
       <p class="meta" style="margin:0;text-align:center;font-size:12px">만 14세 미만은 가입할 수 없어요</p>
     </div>
-  </div>
-  <div class="state-bar">
-    <button onclick="q10Demo('fail')">인증 취소·실패 보기</button>
-    <button onclick="q10Demo('under')">만 14세 미만 보기</button>
   </div>
   <script>
   function q10Toggle(){const b=document.getElementById('q10Agree'),on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);const x=document.getElementById('q10Box');x.style.background=on?'var(--grad)':'var(--surface)';x.style.borderColor=on?'transparent':'var(--line)';x.innerHTML=on?'<svg class="ico" viewBox="0 0 24 24" style="width:14px;height:14px;color:var(--on-grad);stroke-width:3"><path d="M20 6L9 17l-5-5"/></svg>':'';document.getElementById('q10Btn').disabled=!on;document.getElementById('q10Err').hidden=true}
@@ -472,7 +447,7 @@ body{background:var(--bg)}
   <script>
   function q41Ask(){const t=document.getElementById('q41Text'),v=t.value.trim();if(!v)return;const c=document.getElementById('q41Chat');
     const d=document.createElement('div');d.className='bubble me';d.textContent=v;c.appendChild(d);t.value='';document.getElementById('q41Send').disabled=true;c.scrollTop=c.scrollHeight;
-    setTimeout(()=>{c.insertAdjacentHTML('beforeend','<div style="display:flex;gap:8px;align-items:flex-start"><span style="width:30px;height:30px;border-radius:50%;background:var(--grad);flex-shrink:0"></span><div class="bubble you">좋은 질문이야. (프로토타입에서는 예시 답변이에요) 더 궁금한 건 편하게 이어서 물어봐.</div></div>');c.scrollTop=c.scrollHeight},700)}
+    setTimeout(()=>{c.insertAdjacentHTML('beforeend','<div style="display:flex;gap:8px;align-items:flex-start"><span style="width:30px;height:30px;border-radius:50%;background:var(--grad);flex-shrink:0"></span><div class="bubble you">좋은 질문이야. 더 궁금한 건 편하게 이어서 물어봐.</div></div>');c.scrollTop=c.scrollHeight},700)}
   </script>
 </section>
 <section class="screen sheet" id="5.1" data-name="용어 설명 창" data-over="4.1" onclick="if(event.target===this)location.hash='4.1'">
@@ -508,7 +483,6 @@ body{background:var(--bg)}
       </div>
     </div>
   </div>
-  <div class="state-bar"><button onclick="q22Demo('생리 주기')">"생리 주기" 검색해 보기</button><button onclick="q22Demo('생리컵 세척 방법')">결과 없음 보기</button></div>
   <script>
   let q22T='전체';
   function q22Tab(b){document.querySelectorAll('[id="2.2"] .chip').forEach(c=>c.classList.toggle('on',c===b));q22T=b.textContent;q22Find()}
@@ -522,7 +496,7 @@ body{background:var(--bg)}
 </section>
 <section class="screen" id="2.1" data-name="매거진 아티클 상세">
   <div class="topbar"><a href="#2.2" class="back" aria-label="뒤로"><svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a><span class="title">매거진</span><button class="act bm" id="q21Bm" data-bm="생리 주기, 왜 매달 조금씩 다를까?" aria-label="북마크" onclick="bmToggle(this.dataset.bm,ARTS[this.dataset.bm].tag)"><svg class="ico" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button></div>
-  <div class="ph" id="q21Img" data-hero="1" style="height:190px">아티클 대표 이미지</div>
+  <div class="ph" id="q21Img" data-hero="1" style="height:190px"></div>
   <div class="wrap" style="gap:14px;background:var(--surface)">
     <div style="display:flex;gap:6px"><span class="badge" id="q21Tag">생리·생리통</span><span class="badge mute">전체 연령</span></div>
     <h1 class="h1" id="q21Title"></h1>
@@ -566,12 +540,12 @@ body{background:var(--bg)}
       <div class="mgroup">
         <a href="#1.2" class="mrow">튜토리얼 다시 보기<span class="v"><svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px;color:var(--faint)"><path d="M9 18l6-6-6-6"/></svg></span></a>
         <a href="#6.3" class="mrow">문의하기<span class="v"><svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px;color:var(--faint)"><path d="M9 18l6-6-6-6"/></svg></span></a>
-        <button class="mrow" onclick="toast('공지사항 (프로토타입에서는 생략)')">공지사항<span class="v"><svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px;color:var(--faint)"><path d="M9 18l6-6-6-6"/></svg></span></button>
-        <button class="mrow" onclick="toast('이용약관·개인정보 처리방침 (프로토타입에서는 생략)')">이용약관 · 개인정보 처리방침<span class="v"><svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px;color:var(--faint)"><path d="M9 18l6-6-6-6"/></svg></span></button>
+        <button class="mrow" onclick="toast('공지사항을 불러오고 있어요')">공지사항<span class="v"><svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px;color:var(--faint)"><path d="M9 18l6-6-6-6"/></svg></span></button>
+        <button class="mrow" onclick="toast('이용약관·개인정보 처리방침 전문이 열려요')">이용약관 · 개인정보 처리방침<span class="v"><svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px;color:var(--faint)"><path d="M9 18l6-6-6-6"/></svg></span></button>
       </div>
     </div>
     <div class="mgroup"><button class="mrow" style="color:var(--error)" onclick="document.getElementById('m60Dim').classList.add('on')">로그아웃</button></div>
-    <span class="meta" style="font-size:12px;text-align:center">다른 사람에게는 "익명"으로만 보여요 · 버전 0.1 (프로토타입)</span>
+    <span class="meta" style="font-size:12px;text-align:center">다른 사람에게는 "익명"으로만 보여요</span>
   </div>
   <div class="dim" id="m60Dim"><div class="dialog"><div style="display:flex;flex-direction:column;gap:6px"><b style="font-size:17px">로그아웃할까요?</b><span class="meta" style="line-height:1.55">다시 들어올 때 본인인증을 한 번 더 해요. 쓴 글과 북마크는 그대로 남아 있어요.</span></div><div class="row"><button class="btn line" onclick="document.getElementById('m60Dim').classList.remove('on')">취소</button><button class="btn" onclick="document.getElementById('m60Dim').classList.remove('on');toast('로그아웃했어요');location.hash='1.0'">로그아웃</button></div></div></div>
   <nav class="tabbar">
@@ -628,7 +602,7 @@ body{background:var(--bg)}
       <div class="mrow" style="cursor:default">이용할 수 있는 곳<span class="v">만 14~18세 커뮤니티</span></div>
     </div>
     <div class="notice"><svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px;margin-top:2px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>본인인증 정보는 나이 확인에만 써요. 이름·전화번호는 다른 사용자에게 절대 보이지 않아요.</span></div>
-    <button class="btn line" onclick="toast('회원 탈퇴 (프로토타입에서는 생략)')" style="color:var(--error)">회원 탈퇴</button>
+    <button class="btn line" onclick="toast('회원 탈퇴는 문의하기로 신청할 수 있어요')" style="color:var(--error)">회원 탈퇴</button>
   </div>
 </section>
 <script>
@@ -725,13 +699,11 @@ openArt("생리 주기, 왜 매달 조금씩 다를까?");
 </div>
 <div id="toast"></div>
 <script>
-const S=[...document.querySelectorAll(".screen")],L=document.getElementById("list"),T=document.getElementById("toast");
-L.innerHTML=[...S].sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true})).map(s=>`<a href="#${s.id}">${s.id} ${s.dataset.name||""}</a>`).join("");
-document.getElementById("idx").onclick=()=>L.classList.toggle("on");
+const S=[...document.querySelectorAll(".screen")],T=document.getElementById("toast");
 function toast(m){T.textContent=m;T.classList.add("on");clearTimeout(T._t);T._t=setTimeout(()=>T.classList.remove("on"),1600)}
 window.NAV=[];const NOSTACK=["0.0","3.3","5.1","1.2","1.2-2","1.2-3"];
 function goBack(fb){NAV.pop();const prev=NAV[NAV.length-1];if(prev){window.__back=true;location.hash=prev}else location.hash=fb||"2.0"}
 document.addEventListener("click",e=>{const a=e.target.closest("a.back");if(!a)return;e.preventDefault();goBack((a.getAttribute("href")||"#2.0").slice(1))});
-function show(){const id=decodeURIComponent(location.hash.slice(1));const t=S.find(s=>s.id===id)||S.find(s=>s.id==="0.0")||S[0];if(window.__back)window.__back=false;else if(!NOSTACK.includes(t.id)&&NAV[NAV.length-1]!==t.id)NAV.push(t.id);if(id&&!S.some(s=>s.id===id))toast("아직 만들지 않은 화면이에요");const base=t.dataset.over&&S.find(s=>s.id===t.dataset.over);S.forEach(s=>s.classList.toggle("on",s===t||s===base));L.classList.remove("on");window.scrollTo(0,0)}
+function show(){const id=decodeURIComponent(location.hash.slice(1));const t=S.find(s=>s.id===id)||S.find(s=>s.id==="0.0")||S[0];if(window.__back)window.__back=false;else if(!NOSTACK.includes(t.id)&&NAV[NAV.length-1]!==t.id)NAV.push(t.id);if(id&&!S.some(s=>s.id===id))toast("아직 만들지 않은 화면이에요");const base=t.dataset.over&&S.find(s=>s.id===t.dataset.over);S.forEach(s=>s.classList.toggle("on",s===t||s===base));window.scrollTo(0,0)}
 addEventListener("hashchange",show);show();
 </script></body></html>

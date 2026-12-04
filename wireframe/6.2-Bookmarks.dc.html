@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>매거진 북마크</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Noto Sans KR',system-ui,sans-serif;}
+a{color:inherit;text-decoration:none;}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: linear-gradient(180deg,#FDF1EF 0%,#F8F3F8 45%,#F4F1F9 100%); display: flex; flex-direction: column; position: relative; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 12px; padding: 14px 20px; background: #FFFFFF; border-bottom: 1px solid #ECE4EE; flex-shrink: 0">
+    <a href="6.0-MyPage.dc.html" aria-label="뒤로" style="display: flex; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B2236" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg></a>
+    <span style="font-size: 15px; font-weight: 700; color: #2B2236">매거진 북마크</span>
+  </div>
+  <div style="flex: 1; overflow-y: auto; padding: 14px 20px 24px; display: flex; flex-direction: column; gap: 10px">
+    <a href="Article.dc.html"><div style="background: #FFFFFF; border: 1px solid #ECE4EE; border-radius: 14px; padding: 14px; display: flex; gap: 12px; align-items: center">
+      <div style="width: 56px; height: 56px; border-radius: 10px; background: #E6DFEE; flex-shrink: 0"></div>
+      <div style="display: flex; flex-direction: column; gap: 6px; flex: 1"><span style="font-size: 12px; font-weight: 700; color: #3F6587; background: #E9F0F6; padding: 2px 8px; border-radius: 999px; align-self: flex-start">생리·생리통</span><p style="margin: 0; font-size: 13.5px; font-weight: 700; color: #2B2236; line-height: 1.4">생리 주기, 왜 매달 조금씩 다를까?</p></div>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#5E4E8E" stroke="#5E4E8E" stroke-width="2" style="flex-shrink: 0"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+    </div></a>
+    <a href="Article.dc.html"><div style="background: #FFFFFF; border: 1px solid #ECE4EE; border-radius: 14px; padding: 14px; display: flex; gap: 12px; align-items: center">
+      <div style="width: 56px; height: 56px; border-radius: 10px; background: #E6DFEE; flex-shrink: 0"></div>
+      <div style="display: flex; flex-direction: column; gap: 6px; flex: 1"><span style="font-size: 12px; font-weight: 700; color: #5E4E8E; background: #F1ECF8; padding: 2px 8px; border-radius: 999px; align-self: flex-start">연애와 관계</span><p style="margin: 0; font-size: 13.5px; font-weight: 700; color: #2B2236; line-height: 1.4">소개팅, 썸… 어디까지 진도 나가야 할까?</p></div>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#5E4E8E" stroke="#5E4E8E" stroke-width="2" style="flex-shrink: 0"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+    </div></a>
+    <span style="font-size: 12px; color: #8F87A0; text-align: center; margin-top: 6px">북마크를 다시 누르면 목록에서 빠져요</span>
+    <div style="border: 1.5px dashed #DCD3E6; border-radius: 14px; padding: 20px 16px; display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 10px; text-align: center">
+      <span style="font-size: 12px; font-weight: 700; color: #8F87A0">북마크가 없을 때</span>
+      <span style="font-size: 14px; font-weight: 700; color: #2B2236">아직 북마크한 글이 없어요</span>
+      <span style="font-size: 12px; color: #675E73">매거진에서 북마크를 누르면 여기에 모여요</span>
+      <a href="2.2-MagazineList.dc.html" style="margin-top: 4px; border: 1px solid #E6DFEE; border-radius: 999px; padding: 9px 16px; font-size: 12.5px; font-weight: 700; color: #2B2236; background: #FFFFFF">매거진 보러 가기</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

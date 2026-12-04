@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>마이페이지</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Noto Sans KR',system-ui,sans-serif;}
+a{color:inherit;text-decoration:none;}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: linear-gradient(180deg,#FDF1EF 0%,#F8F3F8 45%,#F4F1F9 100%); display: flex; flex-direction: column; position: relative; overflow: hidden">
+  <div style="flex: 1; overflow-y: auto; padding: 18px 20px 96px; display: flex; flex-direction: column; gap: 12px">
+    <span style="font-weight: 700; font-size: 15px; color: #2B2236">마이페이지</span>
+    <div style="background: #FFFFFF; border: 1px solid #ECE4EE; border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg,#EEBAB7,#BAA8D6); flex-shrink: 0"></div>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700; color: #2B2236">익명</span><span style="font-size: 12px; color: #675E73">만 14~18세 · 본인인증 완료</span></div>
+      <a href="6.4-MyInfo.dc.html" style="font-size: 12px; color: #675E73; display: flex; align-items: center; gap: 2px">내 정보<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8F87A0" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></a>
+    </div>
+    <div style="display: flex; gap: 8px"><a href="6.1-MyPosts.dc.html" style="flex: 1"><div style="background: #FFFFFF; border: 1px solid #ECE4EE; border-radius: 14px; padding: 12px 6px; text-align: center"><div style="font-size: 18px; font-weight: 900; color: #2B2236">2</div><div style="font-size: 12px; color: #675E73">내가 쓴 글</div></div></a><a href="6.2-Bookmarks.dc.html" style="flex: 1"><div style="background: #FFFFFF; border: 1px solid #ECE4EE; border-radius: 14px; padding: 12px 6px; text-align: center"><div style="font-size: 18px; font-weight: 900; color: #2B2236">2</div><div style="font-size: 12px; color: #675E73">매거진 북마크</div></div></a><a href="Counsel.dc.html" style="flex: 1"><div style="background: #FFFFFF; border: 1px solid #ECE4EE; border-radius: 14px; padding: 12px 6px; text-align: center"><div style="font-size: 18px; font-weight: 900; color: #2B2236">1</div><div style="font-size: 12px; color: #675E73">내 상담</div></div></a></div>
+    <span style="font-size: 12px; font-weight: 700; color: #675E73">내 활동</span>
+    <div style="background: #FFFFFF; border: 1px solid #ECE4EE; border-radius: 14px; overflow: hidden; flex-shrink: 0">
+      <a href="6.1-MyPosts.dc.html"><div style="display: flex; align-items: center; padding: 14px 16px; border-bottom: 1px solid #ECE4EE; font-size: 13.5px; color: #2B2236"><span style="flex: 1">내가 등록한 글</span><span style="font-size: 12px; color: #675E73; display: flex; align-items: center; gap: 4px">2개<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8F87A0" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></span></div></a>
+      <a href="6.2-Bookmarks.dc.html"><div style="display: flex; align-items: center; padding: 14px 16px; border-bottom: 1px solid #ECE4EE; font-size: 13.5px; color: #2B2236"><span style="flex: 1">매거진 북마크</span><span style="font-size: 12px; color: #675E73; display: flex; align-items: center; gap: 4px">2개<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8F87A0" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></span></div></a>
+      <a href="Counsel.dc.html"><div style="display: flex; align-items: center; padding: 14px 16px; font-size: 13.5px; color: #2B2236"><span style="flex: 1">내 상담 (언니 AI · 전문가)</span><span style="font-size: 12px; color: #675E73; display: flex; align-items: center; gap: 4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8F87A0" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></span></div></a>
+    </div>
+    <span style="font-size: 12px; font-weight: 700; color: #675E73">설정</span>
+    <div style="background: #FFFFFF; border: 1px solid #ECE4EE; border-radius: 14px; overflow: hidden; flex-shrink: 0">
+      <a href="6.4-MyInfo.dc.html"><div style="display: flex; align-items: center; padding: 14px 16px; border-bottom: 1px solid #ECE4EE; font-size: 13.5px; color: #2B2236"><span style="flex: 1">내 정보</span><span style="font-size: 12px; color: #675E73; display: flex; align-items: center; gap: 4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8F87A0" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></span></div></a>
+      <div style="display: flex; align-items: center; padding: 14px 16px; font-size: 13.5px; color: #2B2236"><span style="flex: 1">알림 받기</span><span style="font-size: 12px; color: #675E73; display: flex; align-items: center; gap: 4px"><b style="color: #5E4E8E">켜짐</b></span></div>
+    </div>
+    <span style="font-size: 12px; font-weight: 700; color: #675E73">도움말</span>
+    <div style="background: #FFFFFF; border: 1px solid #ECE4EE; border-radius: 14px; overflow: hidden; flex-shrink: 0">
+      <a href="1.2-Tutorial-1.dc.html"><div style="display: flex; align-items: center; padding: 14px 16px; border-bottom: 1px solid #ECE4EE; font-size: 13.5px; color: #2B2236"><span style="flex: 1">튜토리얼 다시 보기</span><span style="font-size: 12px; color: #675E73; display: flex; align-items: center; gap: 4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8F87A0" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></span></div></a>
+      <a href="6.3-Inquiry.dc.html"><div style="display: flex; align-items: center; padding: 14px 16px; border-bottom: 1px solid #ECE4EE; font-size: 13.5px; color: #2B2236"><span style="flex: 1">문의하기</span><span style="font-size: 12px; color: #675E73; display: flex; align-items: center; gap: 4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8F87A0" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></span></div></a>
+      <div style="display: flex; align-items: center; padding: 14px 16px; border-bottom: 1px solid #ECE4EE; font-size: 13.5px; color: #2B2236"><span style="flex: 1">공지사항</span><span style="font-size: 12px; color: #675E73; display: flex; align-items: center; gap: 4px"></span></div>
+      <div style="display: flex; align-items: center; padding: 14px 16px; font-size: 13.5px; color: #2B2236"><span style="flex: 1">이용약관 · 개인정보 처리방침</span><span style="font-size: 12px; color: #675E73; display: flex; align-items: center; gap: 4px"></span></div>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #ECE4EE; border-radius: 14px; overflow: hidden; flex-shrink: 0">
+      <a href="Main.dc.html"><div style="display: flex; align-items: center; padding: 14px 16px; font-size: 13.5px; color: #B3261E"><span style="flex: 1">로그아웃</span><span style="font-size: 12px; color: #675E73; display: flex; align-items: center; gap: 4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8F87A0" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></span></div></a>
+    </div>
+    <span style="font-size: 12px; color: #8F87A0; text-align: center">로그아웃을 누르면 "로그아웃할까요?" 확인창이 떠요 · 다른 사람에게는 "익명"으로만 보여요</span>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; background: #FFFFFF; border-top: 1px solid #ECE4EE; padding: 10px 0 20px">
+    <a href="Home.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8F87A0" stroke-width="2"><path d="M3 11l9-8 9 8"></path><path d="M5 10v10h5v-6h4v6h5V10"></path></svg>
+      <span style="font-size: 12px; color: #8F87A0">홈</span>
+    </a>
+    <a href="QnA.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8F87A0" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-8.9 8.4 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"></path></svg>
+      <span style="font-size: 12px; color: #8F87A0">커뮤니티</span>
+    </a>
+    <a href="Counsel.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8F87A0" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+      <span style="font-size: 12px; color: #8F87A0">AI Q&A</span>
+    </a>
+    <a href="Library.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8F87A0" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 1 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"></path></svg>
+      <span style="font-size: 12px; color: #8F87A0">사전</span>
+    </a>
+    <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#5E4E8E" stroke-width="2.2"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+      <span style="font-size: 12px; font-weight: 700; color: #5E4E8E">마이페이지</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

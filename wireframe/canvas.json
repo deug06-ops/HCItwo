@@ -112,7 +112,7 @@
       "y": 2200,
       "w": 390,
       "h": 844,
-      "title": "3.2 커뮤니티 게시글 · 댓글 기다리는 중",
+      "title": "3.2 커뮤니티 게시글 · 방금 올린 내 글",
       "is_interactive": true
     },
     "4.2-Sent.dc.html": {
@@ -179,14 +179,6 @@
       "x": 4700,
       "y": 2200
     },
-    "6.0-MyActivity.dc.html": {
-      "h": 844,
-      "is_interactive": true,
-      "title": "6.0 내 활동",
-      "w": 390,
-      "x": 0,
-      "y": 5500
-    },
     "3.0-Senior.dc.html": {
       "h": 844,
       "is_interactive": true,
@@ -226,6 +218,46 @@
       "h": 844,
       "title": "2.2 매거진 목록 · 결과 없음",
       "is_interactive": true
+    },
+    "6.0-MyPage.dc.html": {
+      "x": 0,
+      "y": 5500,
+      "w": 390,
+      "h": 844,
+      "title": "6.0 마이페이지",
+      "is_interactive": true
+    },
+    "6.1-MyPosts.dc.html": {
+      "x": 470,
+      "y": 5500,
+      "w": 390,
+      "h": 844,
+      "title": "6.1 내가 등록한 글",
+      "is_interactive": true
+    },
+    "6.2-Bookmarks.dc.html": {
+      "x": 940,
+      "y": 5500,
+      "w": 390,
+      "h": 844,
+      "title": "6.2 매거진 북마크",
+      "is_interactive": true
+    },
+    "6.3-Inquiry.dc.html": {
+      "x": 1410,
+      "y": 5500,
+      "w": 390,
+      "h": 844,
+      "title": "6.3 문의하기",
+      "is_interactive": true
+    },
+    "6.4-MyInfo.dc.html": {
+      "x": 1880,
+      "y": 5500,
+      "w": 390,
+      "h": 844,
+      "title": "6.4 내 정보",
+      "is_interactive": true
     }
   },
   "order": [
@@ -255,7 +287,11 @@
     "4.2-Sent.dc.html",
     "Library.dc.html",
     "5.1-TermPopup.dc.html",
-    "6.0-MyActivity.dc.html"
+    "6.0-MyPage.dc.html",
+    "6.1-MyPosts.dc.html",
+    "6.2-Bookmarks.dc.html",
+    "6.3-Inquiry.dc.html",
+    "6.4-MyInfo.dc.html"
   ],
   "notes": {
     "t1": {
@@ -297,7 +333,7 @@
     "r6": {
       "x": 0,
       "y": 5380,
-      "text": "6  내 활동",
+      "text": "6  마이페이지",
       "kind": "title1"
     }
   },

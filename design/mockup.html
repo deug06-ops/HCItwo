@@ -148,6 +148,16 @@ button,a{touch-action:manipulation}
 .q50fig:before{width:120px;height:120px;left:-30px;top:-40px}.q50fig:after{width:80px;height:80px;right:-20px;bottom:-30px}
 .q50fig svg{position:relative;z-index:1;display:block}
 .q50fig svg.big{width:104px;height:104px}.q50fig svg.dia{width:100%;height:auto;max-height:200px;padding:6px 4px}
+.q10age{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;font:inherit;color:inherit;text-align:left;transition:border-color .15s,box-shadow .15s}
+.q10age[aria-checked=true]{border-color:var(--main);box-shadow:0 0 0 3px rgba(94,78,142,.12)}
+.q10r{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--surface)}
+.q10age[aria-checked=true] .q10r{border-color:transparent;background:var(--grad)}
+.q10age[aria-checked=true] .q10r:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--on-grad)}
+.pv{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:var(--surface);z-index:8;display:flex;flex-direction:column;overflow-y:auto;animation:up .22s ease-out}
+.pvf{display:flex;flex-direction:column;gap:8px}.pvf>label,.pvf>.lb{font-size:13px;font-weight:700;color:var(--sub)}
+.pvrow{display:flex;gap:8px;align-items:center}
+.sms{position:fixed;top:10px;left:50%;transform:translateX(-50%);width:calc(100% - 20px);max-width:410px;z-index:20;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 28px rgba(43,34,54,.2);padding:12px 14px;display:flex;gap:10px;align-items:flex-start;cursor:pointer;text-align:left;font:inherit;color:inherit;animation:drop .25s ease-out}
+#toast{z-index:30}
 .q50c{cursor:pointer}.q50c:active{background:#FBF8FC}
 .q50s{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:rgba(43,34,54,.45);display:none;align-items:flex-end;z-index:7}
 .q50s.on{display:flex}
@@ -411,13 +421,10 @@ button,a{touch-action:manipulation}
 <section class="screen has-tab" id="community">
   <div class="wrap" style="gap:14px;padding-bottom:168px">
     <div style="display:flex;align-items:center;justify-content:space-between;min-height:44px"><h1 class="h2">커뮤니티</h1></div>
-    <div class="seg" role="tablist">
-      <button class="on" role="tab" aria-selected="true">만 14~18세</button>
-      <button role="tab" aria-selected="false" onclick="toast('만 19세 이상만 들어갈 수 있어요')" style="color:var(--sub)"><svg class="ico" viewBox="0 0 24 24" style="width:14px;height:14px;vertical-align:-2px;margin-right:4px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>만 19세 이상</button>
-    </div>
+    <div class="seg" role="tablist" id="q30Seg"></div>
     <div class="notice" style="background:var(--accent-soft);color:var(--accent)"><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><span>병원·건강처럼 전문가 확인이 필요한 글은 올리기 전에 AI가 알려드려요. 전문가에게 바로 물어볼 수 있어요.</span></div>
     <label class="search"><svg class="ico" viewBox="0 0 24 24" style="color:var(--sub);width:18px;height:18px"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg><input type="search" placeholder="궁금한 걸 검색해보세요" aria-label="질문 검색"></label>
-    <div id="q30Mine" style="display:flex;flex-direction:column;gap:14px"></div>
+    <div id="q30Teen" style="display:flex;flex-direction:column;gap:14px"><div id="q30MineT" style="display:flex;flex-direction:column;gap:14px"></div>
     <a href="#post" class="card" onclick="q32Sample(0)">
       <div style="display:flex;align-items:center;gap:6px"><span class="badge">익명</span><span class="meta">3시간 전</span></div>
       <p class="body">생리 주기가 갑자기 불규칙해졌는데, 다들 이런 적 있어요?</p>
@@ -443,8 +450,25 @@ button,a{touch-action:manipulation}
       <p class="body">남자친구가 자꾸 폰 비밀번호를 알려달라고 하는데, 다들 알려주나요?</p>
       <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="badge ok">AI 검수완료</span><span class="badge peer">댓글 4</span></div>
     </a>
+    </div>
+    <div id="q30Adult" hidden style="display:flex;flex-direction:column;gap:14px"><div id="q30MineA" style="display:flex;flex-direction:column;gap:14px"></div>
+    <a href="#post" class="card" onclick="q32Sample(5)">
+      <div style="display:flex;align-items:center;gap:6px"><span class="badge">익명</span><span class="meta">3시간 전</span></div>
+      <p class="body">사귄 지 1년 됐는데 스킨십 속도가 서로 달라서 고민이에요.</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="badge ok">AI 검수완료</span><span class="badge peer">댓글 3</span></div>
+    </a>
+    <a href="#post" class="card" onclick="q32Sample(6)">
+      <div style="display:flex;align-items:center;gap:6px"><span class="badge">익명</span><span class="meta">9시간 전</span></div>
+      <p class="body">생리컵 처음 써보려는데 사이즈 고르는 팁 있을까요?</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="badge ok">AI 검수완료</span><span class="badge peer">댓글 2</span></div>
+    </a>
+    <a href="#post" class="card" onclick="q32Sample(7)">
+      <div style="display:flex;align-items:center;gap:6px"><span class="badge">익명</span><span class="meta">1일 전</span></div>
+      <p class="body">자취하면서 산부인과 검진을 처음 가 보려고 하는데, 어떤 걸 물어보면 좋을까요?</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="badge ok">AI 검수완료</span><span class="badge peer">댓글 3</span></div>
+    </a></div>
   </div>
-  <a href="#ask" class="fab" aria-label="질문하기"><svg class="ico" viewBox="0 0 24 24" style="width:24px;height:24px;stroke-width:2.5"><path d="M12 5v14M5 12h14"/></svg></a>
+  <a href="#ask" class="fab" aria-label="질문하기" onclick="return q30Fab()"><svg class="ico" viewBox="0 0 24 24" style="width:24px;height:24px;stroke-width:2.5"><path d="M12 5v14M5 12h14"/></svg></a>
   <nav class="tabbar">
     <a href="#home"><svg class="ico" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>홈</a>
     <a href="#community" class="on"><svg class="ico" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.9 8.4 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"/></svg>커뮤니티</a>
@@ -460,7 +484,7 @@ button,a{touch-action:manipulation}
     <span style="width:44px"></span>
   </div>
   <div class="wrap" style="gap:18px">
-    <div class="notice" style="background:var(--main-soft);color:var(--main)"><span>만 14~18세 커뮤니티에 익명으로 올라가요. 이름은 공개되지 않으니 편하게 적어주세요.</span></div>
+    <div class="notice" style="background:var(--main-soft);color:var(--main)"><span id="q31Note">만 14~18세 커뮤니티에 익명으로 올라가요. 이름은 공개되지 않으니 편하게 적어주세요.</span></div>
     <div style="display:flex;flex-direction:column;gap:10px">
       <b style="font-size:15px">카테고리</b>
       <div class="chips" id="q31Cat">
@@ -493,7 +517,7 @@ button,a{touch-action:manipulation}
     if(!cat||!t)return q31Error('카테고리를 고르고 내용을 적어주세요.');
     if(/부적절|욕설|폭력/.test(t))return q31Error('부적절한 표현이 있어 올릴 수 없어요. 내용을 고쳐 주세요.');
     if(/병원|건강|진료|약|통증|산부인과/.test(t))return document.getElementById('q31Dim').classList.add('on');
-    if(window.NAV&&NAV[NAV.length-1]==='ask')NAV.pop();const post={cat:cat.textContent,text:t,time:'방금'};APP.posts.unshift(post);appRender();q32Mine(post,true);document.getElementById('q31Text').value='';
+    if(window.NAV&&NAV[NAV.length-1]==='ask')NAV.pop();const post={cat:cat.textContent,text:t,time:'방금',age:APP.age};APP.posts.unshift(post);appRender();q32Mine(post,true);document.getElementById('q31Text').value='';
     if(!window.pushAsked){window.pushAsked=true;document.getElementById('push').dataset.over='post';location.hash='push';return}
     toast('질문을 올렸어요');location.hash='post';
   }
@@ -606,7 +630,7 @@ button,a{touch-action:manipulation}
     q32Last(t).after(box);inp.focus({preventScroll:true});box.scrollIntoView({block:'nearest',behavior:'smooth'})}
   function q32Make(v,reply){const d=document.createElement('div');d.className='q32c q32new'+(reply?' q32r':'');
     d.style.cssText=reply?'display:flex;gap:8px;padding:10px 0 10px 42px;border-bottom:1px solid var(--line)':'display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)';
-    d.innerHTML=(reply?'<span style="color:var(--faint);font-size:13px;margin-left:-18px">↳</span>'+AV32:AV32.replace(/28px/g,'32px'))+'<div style="flex:1;display:flex;flex-direction:column;gap:4px"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><b style="font-size:14px">익명</b><span class="badge" style="background:var(--grad);color:var(--on-grad)">작성자</span><span class="meta" style="font-size:12px">방금</span><span class="badge mute" style="height:20px;font-size:11.5px">AI 검수 중</span></div><p class="body" style="font-size:15px"></p><div style="display:flex;margin-left:-10px"><button class="act" onclick="q32Reply(this)">답글</button></div></div>';
+    d.innerHTML=(reply?'<span style="color:var(--faint);font-size:13px;margin-left:-18px">↳</span>'+AV32:AV32.replace(/28px/g,'32px'))+'<div style="flex:1;display:flex;flex-direction:column;gap:4px"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><b style="font-size:14px">익명</b>'+q32MyBadge()+'<span class="meta" style="font-size:12px">방금</span><span class="badge mute" style="height:20px;font-size:11.5px">AI 검수 중</span></div><p class="body" style="font-size:15px"></p><div style="display:flex;margin-left:-10px"><button class="act" onclick="q32Reply(this)">답글</button></div></div>';
     d.querySelector('p').textContent=v;return d}
   function q32SendReply(){const inp=document.getElementById('q32Rtext'),t=q32Target;if(!inp||!t)return;const v=inp.value.trim();if(!v){toast('답글 내용을 적어주세요');inp.focus();return}
     const d=q32Make(v,true);d.__parent=t;q32Last(t).after(d);q32Reply(null);q32N++;q32Count();toast('답글을 남겼어요. AI 검수 중이에요')}
@@ -633,28 +657,40 @@ button,a{touch-action:manipulation}
      ['s','2일 전',31,'안 알려줘도 괜찮아요. 사귀는 사이라도 내 폰은 내 거예요. 싫다고 말했는데 계속 조르면 그건 좀 생각해 봐야 해요.'],
      ['p','2일 전',8,'나는 안 알려줬어! 서로 믿으면 굳이 볼 필요 없잖아'],
      ['s','1일 전',12,'성지식 단어사전에서 \'동의\'를 찾아보세요. 연애에서도 싫은 건 싫다고 해도 돼요.'],
-     ['w','1일 전',4,'말해 볼 용기가 생겼어요. 고마워요!']]}];
-  const Q32B={s:['만 19세 이상 선배',''],p:['만 14~18세','background:var(--peer-soft);color:var(--peer)'],w:['작성자','background:var(--grad);color:var(--on-grad)']};
+     ['w','1일 전',4,'말해 볼 용기가 생겼어요. 고마워요!']]},
+   {cat:'연애·관계',meta:'만 19세 이상 · 3시간 전',age:'19+',like:11,body:'사귄 지 1년 됐는데 스킨십 속도가 서로 달라서 고민이에요. 서운하지 않게 이야기 꺼내는 방법 있을까요?',cm:[
+     ['a','2시간 전',9,'저는 "나는 이 정도가 편해"처럼 제 기준을 먼저 말했어요. 상대를 탓하는 말투가 아니라서 대화가 훨씬 편했어요.'],
+     ['a','1시간 전',6,'속도가 다른 건 자연스러운 거예요. 원하는 걸 솔직하게 말할 수 있는 것 자체가 좋은 관계 같아요.'],
+     ['w','30분 전',2,'제 기준을 먼저 말해 보는 거 좋네요. 용기 내 볼게요!']]},
+   {cat:'생리·생리통',meta:'만 19세 이상 · 9시간 전',age:'19+',like:7,body:'생리컵 처음 써보려는데 사이즈 고르는 팁 있을까요? 종류가 너무 많아서 뭘 사야 할지 모르겠어요.',cm:[
+     ['a','8시간 전',5,'자궁경부 높이를 먼저 재 보고 고르면 실패가 적어요. 브랜드마다 사이즈표가 있어요.'],
+     ['a','6시간 전',3,'처음엔 말랑한 재질이 넣고 빼기 편했어요!']]},
+   {cat:'몸 고민',meta:'만 19세 이상 · 1일 전',age:'19+',like:18,body:'자취하면서 산부인과 검진을 처음 가 보려고 하는데, 어떤 걸 물어보면 좋을까요? 혼자 가려니 좀 떨려요.',cm:[
+     ['a','1일 전',12,'생리 주기랑 평소 불편한 증상을 메모해 가면 좋아요. 자궁경부암 검사도 같이 물어보세요.'],
+     ['a','20시간 전',8,'저는 여자 선생님 계신 곳으로 골랐더니 마음이 편했어요.'],
+     ['a','18시간 전',4,'처음이라 긴장했는데 생각보다 금방 끝났어요. 응원해요!']]}];
+  const Q32B={a:['만 19세 이상',''],s:['만 19세 이상 선배',''],p:['만 14~18세','background:var(--peer-soft);color:var(--peer)'],w:['작성자','background:var(--grad);color:var(--on-grad)']};
   function q32Comments(cm){document.getElementById('q32List').innerHTML=cm.map(c=>'<div class="q32c q32s" style="display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)">'+AV32.replace(/28px/g,'32px')+'<div style="flex:1;display:flex;flex-direction:column;gap:4px"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><b style="font-size:14px">익명</b><span class="badge" style="'+Q32B[c[0]][1]+'">'+Q32B[c[0]][0]+'</span><span class="meta" style="font-size:12px">'+c[1]+'</span><span class="badge ok" style="height:20px;font-size:11.5px">AI 검수완료</span></div><p class="body" style="font-size:15px">'+c[3]+'</p><div style="display:flex;margin-left:-10px"><button class="act" onclick="q32Like(this,'+c[2]+')">♡ 좋아요 '+c[2]+'</button><button class="act" onclick="q32Reply(this)">답글</button></div></div></div>').join('')}
   const q32Orig={};
   function q32Keep(){['q32Meta','q32Cat','q32Body'].forEach(i=>{if(!(i in q32Orig))q32Orig[i]=document.getElementById(i).textContent})}
-  function q32Sample(i){const p=Q32P[i||0];q32Keep();document.getElementById('q32Meta').textContent=p.meta;document.getElementById('q32Cat').textContent=p.cat;document.getElementById('q32Body').textContent=p.body;document.getElementById('q32Posted').hidden=true;q32SetLike(p.like);q32Comments(p.cm);q32State(p.cm.length>0)}
-  function q32Mine(p,fresh){q32Keep();document.getElementById('q32Meta').textContent='만 14~18세 · '+(fresh?'방금':p.time)+' · 내 글';document.getElementById('q32Cat').textContent=p.cat;document.getElementById('q32Body').textContent=p.text;document.getElementById('q32Posted').hidden=!fresh;q32SetLike(0);q32State(false)}
+  let q32IsMine=false,q32Comm='14-18';
+  function q32MyBadge(){const k=q32IsMine?'w':(q32Comm==='19+'?'a':(APP.age==='19+'?'s':'p'));return '<span class="badge" style="'+Q32B[k][1]+'">'+Q32B[k][0]+'</span>'}
+  function q32Sample(i){i=i||0;const p=Q32P[i];q32IsMine=APP.posts.some(x=>x.sample&&x.idx===i);q32Comm=p.age||'14-18';q32Keep();document.getElementById('q32Meta').textContent=p.meta;document.getElementById('q32Cat').textContent=p.cat;document.getElementById('q32Body').textContent=p.body;document.getElementById('q32Posted').hidden=true;q32SetLike(p.like);q32Comments(p.cm);q32State(p.cm.length>0)}
+  function q32Mine(p,fresh){q32Keep();q32IsMine=true;q32Comm=p.age||APP.age;document.getElementById('q32Meta').textContent=(q32Comm==='19+'?'만 19세 이상':'만 14~18세')+' · '+(fresh?'방금':p.time)+' · 내 글';document.getElementById('q32Cat').textContent=p.cat;document.getElementById('q32Body').textContent=p.text;document.getElementById('q32Posted').hidden=!fresh;q32SetLike(0);q32State(false)}
   function q32SetLike(n){const b=document.getElementById('q32LikeBtn');b.dataset.n=n;b.classList.remove('on');b.textContent='♡ 좋아요 '+n}
   function q32State(has){document.querySelectorAll('.q32new').forEach(e=>e.remove());document.querySelectorAll('.q32s').forEach(e=>e.hidden=!has);q32Reply(null);document.getElementById('q32List').hidden=!has;document.getElementById('q32Wait').hidden=has;q32N=has?document.querySelectorAll('.q32s').length:0;q32Count()}
   </script>
 </section>
 <section class="screen" id="verify">
-  <div class="wrap" style="min-height:100dvh;gap:22px;padding-top:24px">
+  <div class="wrap" style="min-height:100dvh;gap:20px;padding-top:24px">
     <div style="display:flex;align-items:center;gap:8px"><svg style="width:34px;height:26px" aria-hidden="true"><use href="#logoMark" width="100%" height="100%"/></svg><b style="font-size:16px;color:#B48FC4;letter-spacing:-.01em">있잖아</b></div>
-    <div style="display:flex;flex-direction:column;gap:8px;padding-top:24px">
-      <h1 class="h1">먼저,<br>본인인증을 해주세요</h1>
-      <p class="meta" style="margin:0;font-size:15px;line-height:1.6">인증한 나이에 맞는 안전한 공간으로 안내해드릴게요. 활동은 모두 익명이에요.</p>
+    <div style="display:flex;flex-direction:column;gap:8px;padding-top:16px">
+      <h1 class="h1">먼저,<br>나이대를 골라 주세요</h1>
+      <p class="meta" style="margin:0;font-size:15px;line-height:1.6">고른 나이대는 휴대폰 본인인증으로 한 번 더 확인해요. 활동은 모두 익명이에요.</p>
     </div>
-    <div style="display:flex;flex-direction:column;gap:10px;margin-top:auto">
-      <b style="font-size:13px;color:var(--sub)">인증하면 나이에 따라 이렇게 나뉘어요</b>
-      <div class="card" style="gap:4px"><b style="font-size:15px">만 14~18세</b><span class="meta">만 14~18세 커뮤니티 · 일부 매거진은 볼 수 없어요</span></div>
-      <div class="card" style="gap:4px"><b style="font-size:15px">만 19세 이상</b><span class="meta">만 19세 이상 커뮤니티 · 만 14~18세 커뮤니티에 선배로 답변만 가능</span></div>
+    <div role="radiogroup" aria-label="나이대" style="display:flex;flex-direction:column;gap:10px;margin-top:auto">
+      <button class="q10age" role="radio" aria-checked="false" data-age="14-18" onclick="q10Pick(this)"><span class="q10r"></span><span style="display:flex;flex-direction:column;gap:4px"><b style="font-size:16px">만 14~18세</b><span class="meta">만 14~18세 커뮤니티 · 일부 매거진은 볼 수 없어요</span></span></button>
+      <button class="q10age" role="radio" aria-checked="false" data-age="19+" onclick="q10Pick(this)"><span class="q10r"></span><span style="display:flex;flex-direction:column;gap:4px"><b style="font-size:16px">만 19세 이상</b><span class="meta">만 19세 이상 커뮤니티 · 만 14~18세 커뮤니티에 선배로 답변만 가능</span></span></button>
     </div>
     <div style="display:flex;flex-direction:column;gap:10px">
       <div class="notice"><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px;margin-top:1px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>인증은 나이 확인에만 써요.</b><br>이름·전화번호는 다른 사용자에게 절대 보이지 않고, 활동은 모두 익명으로 표시돼요.</span></div>
@@ -662,14 +698,66 @@ button,a{touch-action:manipulation}
         <button id="q10Agree" aria-pressed="false" onclick="q10Toggle()" style="flex:1;min-height:44px;display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;cursor:pointer;text-align:left;font-size:13px;color:var(--text)"><span id="q10Box" style="width:22px;height:22px;border-radius:7px;border:1.5px solid var(--line);background:var(--surface);display:flex;align-items:center;justify-content:center;flex-shrink:0"></span>(필수) 이용약관·개인정보 처리방침에 동의해요</button>
         <button class="act" style="text-decoration:underline" onclick="toast('이용약관·개인정보 처리방침 전문이 열려요')">보기</button>
       </div>
-      <button class="btn" id="q10Btn" disabled onclick="q10Verify()">휴대폰으로 본인인증하기</button>
+      <button class="btn" id="q10Btn" disabled onclick="q10Start()">휴대폰으로 본인인증하기</button>
       <p class="err" id="q10Err" hidden style="margin:0;text-align:center"></p>
       <p class="meta" style="margin:0;text-align:center;font-size:12px">만 14세 미만은 가입할 수 없어요</p>
     </div>
   </div>
+  <div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-label="휴대폰 본인인증">
+    <div class="topbar"><button class="back" aria-label="닫기" onclick="pvClose()"><svg class="ico" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button><span class="title">휴대폰 본인인증</span></div>
+    <div class="wrap" id="pvStep1" style="gap:18px">
+      <div style="display:flex;flex-direction:column;gap:6px"><b style="font-size:19px;line-height:1.4">본인 명의 휴대폰으로<br>나이를 확인해요</b><span class="badge" id="pvPicked" style="align-self:flex-start"></span></div>
+      <div class="pvf"><label for="pvName">이름</label><input class="input" id="pvName" autocomplete="off" placeholder="이름" oninput="pvCheck()"></div>
+      <div class="pvf"><label for="pvBirth">생년월일 · 성별</label><div class="pvrow"><input class="input" id="pvBirth" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="생년월일 6자리" style="flex:1;min-width:0" oninput="pvNum(this);pvCheck()"><span style="color:var(--sub)">-</span><input class="input" id="pvSex" inputmode="numeric" maxlength="1" autocomplete="off" style="width:48px;padding:12px 0;text-align:center;flex-shrink:0" aria-label="주민등록번호 뒷자리 첫 숫자" oninput="pvNum(this);pvCheck()"><span style="letter-spacing:2px;color:var(--faint);flex-shrink:0" aria-hidden="true">●●●●●●</span></div></div>
+      <div class="pvf"><span class="lb">통신사</span><div class="chips" id="pvTel"><button class="chip" onclick="pvTel(this)">SKT</button><button class="chip" onclick="pvTel(this)">KT</button><button class="chip" onclick="pvTel(this)">LG U+</button><button class="chip" onclick="pvTel(this)">알뜰폰</button></div></div>
+      <div class="pvf"><label for="pvPhone">휴대폰 번호</label><input class="input" id="pvPhone" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="- 없이 숫자만" oninput="pvNum(this);pvCheck()"></div>
+      <div class="notice"><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px;margin-top:1px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>입력한 정보는 나이 확인에만 쓰고, 이 화면에서는 어디에도 보내거나 저장하지 않아요.</span></div>
+      <p class="err" id="pvErr1" hidden style="margin:0"></p>
+      <button class="btn" id="pvSend" disabled onclick="pvSendCode()">인증번호 받기</button>
+    </div>
+    <div class="wrap" id="pvStep2" hidden style="gap:18px">
+      <div style="display:flex;flex-direction:column;gap:6px"><b style="font-size:19px;line-height:1.4">인증번호를 보냈어요</b><span class="meta" id="pvTo" style="line-height:1.5"></span></div>
+      <div class="pvf"><label for="pvCode">인증번호 6자리</label><div class="search"><input id="pvCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="인증번호 입력" oninput="pvNum(this);document.getElementById('pvOk').disabled=this.value.length!==6;document.getElementById('pvErr2').hidden=true"><b id="pvTimer" style="color:var(--main);font-size:14px;font-variant-numeric:tabular-nums">3:00</b></div></div>
+      <button class="act" style="align-self:flex-start;text-decoration:underline;margin-left:-10px" onclick="pvSendCode()">인증번호 다시 받기</button>
+      <p class="err" id="pvErr2" hidden style="margin:0"></p>
+      <button class="btn" id="pvOk" disabled onclick="pvConfirm()">확인</button>
+      <button class="act" style="align-self:center" onclick="pvBack()">정보 다시 입력하기</button>
+    </div>
+  </div>
+  <button class="sms" id="pvSms" hidden onclick="pvFill()"><span style="width:36px;height:36px;border-radius:10px;background:var(--peer-soft);color:var(--peer);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M21 11.5a8.4 8.4 0 0 1-8.9 8.4 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"/></svg></span><span style="display:flex;flex-direction:column;gap:2px;flex:1"><span class="meta" style="font-size:12px">메시지 · 지금</span><span style="font-size:14px;line-height:1.45" id="pvSmsT"></span><span class="meta" style="font-size:12px;color:var(--main)">눌러서 자동 입력</span></span></button>
   <script>
-  function q10Toggle(){const b=document.getElementById('q10Agree'),on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);const x=document.getElementById('q10Box');x.style.background=on?'var(--grad)':'var(--surface)';x.style.borderColor=on?'transparent':'var(--line)';x.innerHTML=on?'<svg class="ico" viewBox="0 0 24 24" style="width:14px;height:14px;color:var(--on-grad);stroke-width:3"><path d="M20 6L9 17l-5-5"/></svg>':'';document.getElementById('q10Btn').disabled=!on;document.getElementById('q10Err').hidden=true}
-  function q10Verify(){toast('본인인증을 마쳤어요 · 만 14~18세');setTimeout(()=>location.hash=document.getElementById('tutorial')?'tutorial':'home',1000)}
+  function q10Toggle(){const b=document.getElementById('q10Agree'),on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);const x=document.getElementById('q10Box');x.style.background=on?'var(--grad)':'var(--surface)';x.style.borderColor=on?'transparent':'var(--line)';x.innerHTML=on?'<svg class="ico" viewBox="0 0 24 24" style="width:14px;height:14px;color:var(--on-grad);stroke-width:3"><path d="M20 6L9 17l-5-5"/></svg>':'';q10Ready()}
+  let q10Age=null,pvCodeV='',pvT=null,pvLeft=0,pvSmsT=null;
+  const $=id=>document.getElementById(id);
+  function q10Pick(b){q10Age=b.dataset.age;document.querySelectorAll('.q10age').forEach(x=>x.setAttribute('aria-checked',x===b));q10Ready()}
+  function q10Ready(){$('q10Btn').disabled=!(q10Age&&$('q10Agree').getAttribute('aria-pressed')==='true');$('q10Err').hidden=true}
+  function q10Start(){if(!q10Age)return;$('pvPicked').textContent='고른 나이대 · '+(q10Age==='19+'?'만 19세 이상':'만 14~18세');pvShow(1);$('pv').hidden=false;setTimeout(()=>$('pvName').focus({preventScroll:true}),260)}
+  function pvShow(n){$('pvStep1').hidden=n!==1;$('pvStep2').hidden=n!==2;$('pv').scrollTop=0}
+  function pvClose(){$('pv').hidden=true;clearInterval(pvT);clearTimeout(pvSmsT);$('pvSms').hidden=true}
+  function pvNum(i){i.value=i.value.replace(/\D/g,'')}
+  function pvTel(b){document.querySelectorAll('#pvTel .chip').forEach(c=>c.classList.toggle('on',c===b));pvCheck()}
+  function pvCheck(){const ok=$('pvName').value.trim().length>=2&&$('pvBirth').value.length===6&&$('pvSex').value.length===1&&document.querySelector('#pvTel .chip.on')&&/^01[016789]\d{7,8}$/.test($('pvPhone').value);$('pvSend').disabled=!ok;$('pvErr1').hidden=true}
+  function pvAge(){const b=$('pvBirth').value,s=+$('pvSex').value;if(![1,2,3,4].includes(s))return {err:'주민등록번호 뒷자리 첫 숫자를 확인해 주세요.'};
+    const y=(s<=2?1900:2000)+(+b.slice(0,2)),m=+b.slice(2,4),d=+b.slice(4,6),dt=new Date(y,m-1,d),n=new Date();
+    if(dt.getFullYear()!==y||dt.getMonth()!==m-1||dt.getDate()!==d||dt>n)return {err:'생년월일을 다시 확인해 주세요.'};
+    let a=n.getFullYear()-y;if(n.getMonth()<m-1||(n.getMonth()===m-1&&n.getDate()<d))a--;return {age:a}}
+  function pvTick(){const m=Math.floor(pvLeft/60),s=pvLeft%60;$('pvTimer').textContent=m+':'+String(s).padStart(2,'0');if(pvLeft<=0)clearInterval(pvT);pvLeft--}
+  function pvSendCode(){const r=pvAge();if(r.err){pvShow(1);$('pvErr1').textContent=r.err;$('pvErr1').hidden=false;return}
+    pvCodeV=String(Math.floor(100000+Math.random()*900000));const ph=$('pvPhone').value;
+    $('pvTo').textContent=$('pvName').value.trim()+'님의 '+document.querySelector('#pvTel .chip.on').textContent+' '+ph.slice(0,3)+'-****-'+ph.slice(-4)+' 번호로 보냈어요. 3분 안에 입력해 주세요.';
+    pvShow(2);$('pvCode').value='';$('pvOk').disabled=true;$('pvErr2').hidden=true;clearInterval(pvT);pvLeft=180;pvTick();pvT=setInterval(pvTick,1000);
+    clearTimeout(pvSmsT);$('pvSms').hidden=true;setTimeout(()=>{$('pvSmsT').textContent='[있잖아] 인증번호 ['+pvCodeV+']를 입력해 주세요.';$('pvSms').hidden=false;pvSmsT=setTimeout(()=>$('pvSms').hidden=true,9000)},900)}
+  function pvFill(){$('pvCode').value=pvCodeV;$('pvOk').disabled=false;$('pvSms').hidden=true}
+  function pvBack(){clearInterval(pvT);$('pvSms').hidden=true;pvShow(1)}
+  function pvConfirm(){if(pvLeft<0){$('pvErr2').textContent='입력 시간이 지났어요. 인증번호를 다시 받아 주세요.';$('pvErr2').hidden=false;return}
+    if($('pvCode').value!==pvCodeV){$('pvErr2').textContent='인증번호가 맞지 않아요. 다시 확인해 주세요.';$('pvErr2').hidden=false;return}
+    const a=pvAge().age;pvClose();if(a<14){location.hash='under14';return}
+    const g=a>=19?'19+':'14-18';setAge(g);
+    toast(g!==q10Age?'인증한 나이에 맞춰 '+(g==='19+'?'만 19세 이상으로':'만 14~18세로')+' 정했어요':'본인인증을 마쳤어요 · '+(g==='19+'?'만 19세 이상':'만 14~18세'));
+    setTimeout(()=>location.hash=$('tutorial')?'tutorial':'home',1300)}
+  function q10Reset(){q10Age=null;document.querySelectorAll('.q10age').forEach(x=>x.setAttribute('aria-checked','false'));if($('q10Agree').getAttribute('aria-pressed')==='true')q10Toggle();q10Ready();
+    ['pvName','pvBirth','pvSex','pvPhone','pvCode'].forEach(i=>$(i).value='');document.querySelectorAll('#pvTel .chip').forEach(c=>c.classList.remove('on'));pvCheck();pvClose()}
+  addEventListener('hashchange',()=>{if(location.hash==='#verify')q10Reset()});
   </script>
 </section>
 <section class="screen" id="under14">
@@ -808,7 +896,7 @@ button,a{touch-action:manipulation}
     <h1 class="h2" style="min-height:44px;display:flex;align-items:center">마이페이지</h1>
     <div class="card" style="flex-direction:row;align-items:center;gap:14px">
       <span style="width:52px;height:52px;border-radius:50%;background:var(--grad);flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--on-grad)"><svg class="ico" viewBox="0 0 24 24" style="width:24px;height:24px"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>
-      <div style="display:flex;flex-direction:column;gap:4px;flex:1"><b style="font-size:17px">익명</b><span class="meta">만 14~18세 · 본인인증 완료</span></div>
+      <div style="display:flex;flex-direction:column;gap:4px;flex:1"><b style="font-size:17px">익명</b><span class="meta" id="m60Age">만 14~18세 · 본인인증 완료</span></div>
       <a href="#my-info" class="meta" style="min-height:44px;display:flex;align-items:center;gap:2px">내 정보<svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px;color:var(--faint)"><path d="M9 18l6-6-6-6"/></svg></a>
     </div>
     <div class="grid2" style="grid-template-columns:repeat(3,1fr)">
@@ -890,9 +978,9 @@ button,a{touch-action:manipulation}
   <div class="wrap" style="gap:16px">
     <div class="mgroup">
       <div class="mrow" style="cursor:default">닉네임<span class="v">익명 (모두 같아요)</span></div>
-      <div class="mrow" style="cursor:default">연령대<span class="v">만 14~18세</span></div>
+      <div class="mrow" style="cursor:default">연령대<span class="v" id="m64Age">만 14~18세</span></div>
       <div class="mrow" style="cursor:default">본인인증<span class="v">휴대폰 인증 완료</span></div>
-      <div class="mrow" style="cursor:default">이용할 수 있는 곳<span class="v">만 14~18세 커뮤니티</span></div>
+      <div class="mrow" style="cursor:default">이용할 수 있는 곳<span class="v" id="m64Where" style="text-align:right">만 14~18세 커뮤니티</span></div>
     </div>
     <div class="notice"><svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px;margin-top:2px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>본인인증 정보는 나이 확인에만 써요. 이름·전화번호는 다른 사용자에게 절대 보이지 않아요.</span></div>
     <button class="btn line" onclick="toast('회원 탈퇴는 문의하기로 신청할 수 있어요')" style="color:var(--error)">회원 탈퇴</button>
@@ -912,7 +1000,7 @@ const ARTS={
  "생리 주기 기록, 이렇게 시작해봐":{tag:"기초 성지식",cls:"peer",min:3,intro:"내 주기를 알면 다음 생리를 미리 준비할 수 있고, 몸이 평소와 다를 때도 금방 알아챌 수 있어.",pts:["생리가 시작한 날과 끝난 날, 양이 많았는지, 아팠는지 정도만 적어도 충분해.","3달쯤 적으면 내 평균 주기가 보여. 병원에 갈 일이 생기면 이 기록을 보여 주면 큰 도움이 돼."],dict:"단어사전에서 '배란일' 뜻 찾아보기"}
 };
 function openArt(title){const a=ARTS[title];if(!a)return;const tg=document.getElementById('q21Tag');tg.textContent=a.tag;tg.className='badge '+a.cls;document.getElementById('q21Title').textContent=title;document.getElementById('q21Intro').textContent=a.intro;const pts=document.getElementById('q21Pts');pts.innerHTML='';a.pts.forEach(t=>{const p=document.createElement('p');p.className='body';p.textContent=t;pts.appendChild(p)});document.getElementById('q21Dict').textContent=a.dict;document.getElementById('q21Bm').dataset.bm=title;phImg(document.getElementById('q21Img'),title);if(typeof appRender==='function')appRender()}
-const APP={posts:[{cat:'생리·생리통',text:'생리 주기가 갑자기 불규칙해졌는데, 다들 이런 적 있어요?',time:'3시간 전',sample:true,c:3}],marks:[]};
+const APP={age:'14-18',posts:[{cat:'생리·생리통',text:'생리 주기가 갑자기 불규칙해졌는데, 다들 이런 적 있어요?',time:'3시간 전',sample:true,idx:0,age:'14-18',c:3}],marks:[]};
 function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function bmToggle(title,tag){const i=APP.marks.findIndex(m=>m.title===title);if(i>=0){APP.marks.splice(i,1);toast('북마크를 지웠어요')}else{APP.marks.unshift({title,tag:tag||(ARTS[title]||{}).tag||''});toast('북마크했어요 · 마이페이지에서 모아 볼 수 있어요')}appRender()}
 function appRender(){
@@ -921,12 +1009,25 @@ function appRender(){
   document.getElementById('m60Posts').textContent=n;document.getElementById('m60Marks').textContent=k;
   document.getElementById('m60PostsV').firstChild.textContent=n+'개';document.getElementById('m60MarksV').firstChild.textContent=k+'개';
   document.getElementById('m61List').innerHTML=APP.posts.map((p,i)=>`<a href="#post" class="card" onclick="appOpen(${i})"><div style="display:flex;align-items:center;gap:6px"><span class="badge">${esc(p.cat)}</span><span class="meta">${esc(p.time)}</span></div><p class="body">${esc(p.text)}</p><div style="display:flex;gap:6px"><span class="badge ok">AI 검수완료</span><span class="badge ${p.c?'peer':'mute'}">${p.c?'댓글 '+p.c:'댓글 기다리는 중'}</span></div></a>`).join('');
-  document.getElementById('q30Mine').innerHTML=APP.posts.filter(p=>!p.sample).map(p=>`<a href="#post" class="card" style="border-color:var(--main)" onclick="appOpen(${APP.posts.indexOf(p)})"><div style="display:flex;align-items:center;gap:6px"><span class="badge" style="background:var(--grad);color:var(--on-grad)">내 글</span><span class="meta">${esc(p.time)}</span></div><p class="body">${esc(p.text)}</p><div style="display:flex;gap:6px"><span class="badge ok">AI 검수완료</span><span class="badge mute">댓글 기다리는 중</span></div></a>`).join('');
+  ['T','A'].forEach(k=>{document.getElementById('q30Mine'+k).innerHTML=APP.posts.filter(p=>!p.sample&&((p.age||'14-18')==='19+')===(k==='A')).map(p=>`<a href="#post" class="card" style="border-color:var(--main)" onclick="appOpen(${APP.posts.indexOf(p)})"><div style="display:flex;align-items:center;gap:6px"><span class="badge" style="background:var(--grad);color:var(--on-grad)">내 글</span><span class="meta">${esc(p.time)}</span></div><p class="body">${esc(p.text)}</p><div style="display:flex;gap:6px"><span class="badge ok">AI 검수완료</span><span class="badge mute">댓글 기다리는 중</span></div></a>`).join('')});
   document.getElementById('m62List').innerHTML=APP.marks.map(m=>`<a href="#article" data-t="${esc(m.title)}" onclick="openArt(this.dataset.t)" class="card" style="flex-direction:row;align-items:center;gap:12px"><div class="ph" style="width:56px;height:56px;border-radius:12px;flex-shrink:0"></div><div style="display:flex;flex-direction:column;gap:6px;flex:1"><span class="badge ok" style="align-self:flex-start">${esc(m.tag)}</span><b style="font-size:15px;line-height:1.4">${esc(m.title)}</b></div><button class="act bm on" data-bm="${esc(m.title)}" aria-label="북마크 지우기" style="width:44px;padding:0;justify-content:center" onclick="event.preventDefault();event.stopPropagation();bmToggle(this.dataset.bm,'')"><svg class="ico" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button></a>`).join('');
   document.getElementById('m62Empty').hidden=k>0;
   if(typeof applyImgs==='function')applyImgs();
 }
-function appOpen(i){const p=APP.posts[i];if(p.sample)q32Sample(0);else q32Mine(p,false)}
+function appOpen(i){const p=APP.posts[i];if(p.sample)q32Sample(p.idx||0);else q32Mine(p,false)}
+const AGEL={'14-18':'만 14~18세','19+':'만 19세 이상'};let q30Cur='14-18';
+const LOCK30='<svg class="ico" viewBox="0 0 24 24" style="width:14px;height:14px;vertical-align:-2px;margin-right:4px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+function q30Seg(){document.getElementById('q30Seg').innerHTML=['14-18','19+'].map(k=>{const lk=k==='19+'&&APP.age==='14-18',on=q30Cur===k;return '<button role="tab" aria-selected="'+on+'" class="'+(on?'on':'')+'" onclick="q30Tab(\''+k+'\')"'+(lk?' style="color:var(--sub)"':'')+'>'+(lk?LOCK30:'')+AGEL[k]+'</button>'}).join('');
+  document.getElementById('q30Teen').hidden=q30Cur!=='14-18';document.getElementById('q30Adult').hidden=q30Cur!=='19+'}
+function q30Tab(k){if(k==='19+'&&APP.age==='14-18'){toast('만 19세 이상만 들어갈 수 있어요');return}q30Cur=k;q30Seg()}
+function q30Fab(){if(APP.age==='19+'&&q30Cur==='14-18'){toast('만 14~18세 커뮤니티에는 답변만 남길 수 있어요. 질문은 만 19세 이상 탭에 올려 주세요');q30Cur='19+';q30Seg();return false}return true}
+function setAge(g){APP.age=g;q30Cur=g;const L=AGEL[g];
+  document.getElementById('m60Age').textContent=L+' · 본인인증 완료';document.getElementById('m64Age').textContent=L;
+  document.getElementById('m64Where').textContent=g==='19+'?'만 19세 이상 · 만 14~18세(답변만)':'만 14~18세 커뮤니티';
+  document.getElementById('q31Note').textContent=L+' 커뮤니티에 익명으로 올라가요. 이름은 공개되지 않으니 편하게 적어주세요.';
+  APP.posts=[g==='19+'?{cat:'연애·관계',text:'사귄 지 1년 됐는데 스킨십 속도가 서로 달라서 고민이에요.',time:'3시간 전',sample:true,idx:5,age:'19+',c:3}:{cat:'생리·생리통',text:'생리 주기가 갑자기 불규칙해졌는데, 다들 이런 적 있어요?',time:'3시간 전',sample:true,idx:0,age:'14-18',c:3}];
+  q30Seg();appRender()}
+q30Seg();
 appRender();
 q32Sample(0);
 openArt("생리 주기, 왜 매달 조금씩 다를까?");

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>있잖아 · 발표</title>
+<style>
+/* 색·글자·모양은 design/style-guide.md 를 따름 */
+:root{
+  --grad:linear-gradient(135deg,#EEBAB7,#BAA8D6);--on-grad:#2B2236;
+  --bg-grad:linear-gradient(180deg,#FDF1EF 0%,#F8F3F8 45%,#F4F1F9 100%);
+  --main:#5E4E8E;--main-soft:#F1ECF8;--accent:#3F6587;--accent-soft:#E9F0F6;
+  --peer:#3F7347;--peer-soft:#E9F3EA;--surface:#fff;--text:#2B2236;--sub:#675E73;
+  --line:#ECE4EE;--mute:#EFEAF4;--radius:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#2B2236;overflow:hidden}
+body{font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--text)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;}
+.slide{position:absolute;inset:0;display:none;background:var(--bg-grad);border-radius:20px;overflow:hidden;padding:64px 80px}
+.slide.on{display:flex;flex-direction:column;justify-content:center}
+.kicker{font-size:18px;font-weight:700;color:var(--main);letter-spacing:.02em;margin-bottom:14px}
+h1{font-size:44px;font-weight:800;line-height:1.35;margin:0}
+h2{font-size:36px;font-weight:800;line-height:1.4;margin:0 0 36px}
+.sub{font-size:22px;color:var(--sub);line-height:1.6;margin:0}
+.src{position:absolute;left:80px;bottom:34px;font-size:14px;color:var(--sub)}
+.row{display:flex;gap:28px;align-items:center;flex:1}
+.center{justify-content:center;align-items:center;text-align:center}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.big{font-size:64px;font-weight:800;line-height:1}
+.badge{display:inline-block;padding:6px 14px;border-radius:999px;font-size:16px;font-weight:700;background:var(--mute);color:var(--sub)}
+.badge.ai{background:var(--accent-soft);color:var(--accent)}
+.badge.peer{background:var(--peer-soft);color:var(--peer)}
+.badge.grad{background:var(--grad);color:var(--on-grad)}
+.ph{height:500px;border-radius:28px;box-shadow:0 10px 30px rgba(43,34,54,.16);display:block}
+.ph.s{height:430px}
+.cap{font-size:17px;color:var(--sub);margin-top:14px;text-align:center}
+.quote{font-size:34px;font-weight:700;line-height:1.55;margin:0}
+.quote::before{content:"“";color:#BAA8D6;font-size:80px;line-height:0;vertical-align:-30px;margin-right:6px}
+.who{font-size:20px;color:var(--sub);margin-top:20px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;font-size:21px;font-weight:700;text-align:center;min-width:150px}
+.step small{display:block;font-size:15px;color:var(--sub);font-weight:400;margin-top:6px}
+.step.hl{background:var(--grad);border-color:transparent;color:var(--on-grad)}
+.arrow{font-size:28px;color:var(--main);font-weight:800}
+.chip{padding:12px 20px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:19px;font-weight:700;color:var(--main)}
+#bar{position:fixed;left:0;bottom:0;height:4px;background:var(--grad);transition:width .2s}
+#num{position:fixed;right:18px;bottom:12px;color:#cfc6dc;font-size:13px}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1. 표지 -->
+<section class="slide center">
+  <img src="../design/assets/logo.png" alt="있잖아 로고" style="width:200px;margin-bottom:28px">
+  <h1>친구에게도 못한 말,<br>여기선 물어봐도 괜찮아요</h1>
+  <p class="sub" style="margin-top:20px">성·신체 고민을 익명으로 묻고, 또래 공감과 전문가 답을 함께 받는 모바일웹</p>
+</section>
+
+<!-- 2. 문제 -->
+<section class="slide">
+  <div class="kicker">문제</div>
+  <h2>고민이 생겨도 물어볼 곳이 없어요</h2>
+  <div class="row" style="align-items:stretch;flex:0">
+    <div class="card" style="flex:1"><div class="big" style="color:var(--main)">①</div><p style="font-size:28px;font-weight:800;margin:24px 0 8px">창피해서</p><p class="sub">가족·친구에게도 말하기 어려워요</p></div>
+    <div class="card" style="flex:1"><div class="big" style="color:var(--main)">②</div><p style="font-size:28px;font-weight:800;margin:24px 0 8px">믿을 수 없어서</p><p class="sub">블로그·SNS마다 말이 달라요</p></div>
+    <div class="card" style="flex:1"><div class="big" style="color:var(--main)">③</div><p style="font-size:28px;font-weight:800;margin:24px 0 8px">어디에 물을지 몰라서</p><p class="sub">결국 검색만 반복해요</p></div>
+  </div>
+  <div class="src">만 13~24세 여성 12명 인터뷰 · research/기획서_v1.md</div>
+</section>
+
+<!-- 3. 퍼소나 -->
+<section class="slide">
+  <div class="kicker">문제</div>
+  <div class="row" style="gap:56px">
+    <img src="../personas/persona-c-kimseoyun.webp" alt="퍼소나 김서윤" style="height:520px;border-radius:var(--radius);box-shadow:0 10px 30px rgba(43,34,54,.12)">
+    <div style="flex:1">
+      <span class="badge grad">김서윤 · 17세 · 여고 2학년</span>
+      <p class="quote" style="margin-top:28px">혼자 검색하다가 더 헷갈릴 때가 많아요. 익명으로 물어보고 정확한 답을 알고 싶어요.</p>
+    </div>
+  </div>
+  <div class="src">personas/persona-c-kimseoyun.webp</div>
+</section>
+
+<!-- 4. 해결 -->
+<section class="slide">
+  <div class="kicker">해결</div>
+  <div class="row" style="gap:56px">
+    <div style="flex:1">
+      <h2>고민마다 갈 곳을 네 개로 나눴어요</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="card"><b style="font-size:24px">커뮤니티</b><p class="sub" style="font-size:19px;margin-top:6px">또래 공감</p></div>
+        <div class="card"><b style="font-size:24px">AI Q&amp;A</b><p class="sub" style="font-size:19px;margin-top:6px">언니 AI · 전문가</p></div>
+        <div class="card"><b style="font-size:24px">매거진</b><p class="sub" style="font-size:19px;margin-top:6px">전문가 검수 글</p></div>
+        <div class="card"><b style="font-size:24px">성지식 사전</b><p class="sub" style="font-size:19px;margin-top:6px">쉬운 설명</p></div>
+      </div>
+    </div>
+    <img class="ph" src="../report/images/home.png" alt="홈 화면">
+  </div>
+</section>
+
+<!-- 5. 익명 -->
+<section class="slide center">
+  <div class="kicker">해결</div>
+  <h2>들키지 않게 만들었어요</h2>
+  <div class="row center" style="flex:0;gap:28px">
+    <div class="card" style="width:400px"><span class="badge">익명</span><p style="font-size:24px;font-weight:700;margin:18px 0 0">모든 활동은 닉네임 없이<br>"익명"으로</p></div>
+    <div class="card" style="width:400px"><span class="badge ai">새 알림이 있어요</span><p style="font-size:24px;font-weight:700;margin:18px 0 0">푸시 알림에는<br>내용을 보여주지 않아요</p></div>
+  </div>
+  <p class="sub" style="margin-top:32px">잠금 화면에서 가족에게 보이지 않게 (P2·P11)</p>
+  <div class="src">flow/flow.md 결정 기록</div>
+</section>
+
+<!-- 6. 서비스 플로우 -->
+<section class="slide">
+  <div class="kicker">서비스 플로우 · 핵심</div>
+  <h2>익명으로 묻고, 또래 댓글을 받고,<br>필요하면 전문가에게 이어 물어요</h2>
+  <div class="row" style="flex:0;gap:14px;justify-content:center;margin-top:20px">
+    <div class="step">홈<small>2.0</small></div><span class="arrow">→</span>
+    <div class="step">커뮤니티<small>3.0</small></div><span class="arrow">→</span>
+    <div class="step">익명 질문 작성<small>3.1</small></div><span class="arrow">→</span>
+    <div class="step">게시글 · 댓글<small>3.2</small></div><span class="arrow">→</span>
+    <div class="step hl">전문가에게 묻기<small style="color:var(--on-grad)">4.2</small></div>
+  </div>
+  <p class="sub" style="text-align:center;margin-top:44px">병원·건강 글은 올리기 전에 AI가 "전문가에게 묻는 게 좋아 보여요"</p>
+  <div class="src">flow/flow.md 플로우 1</div>
+</section>
+
+<!-- 7. 시연 -->
+<section class="slide">
+  <div class="kicker">시연</div>
+  <h2 style="margin-bottom:24px">김서윤이 되어 질문을 올려 볼게요</h2>
+  <div class="row" style="gap:22px;justify-content:center;align-items:flex-start">
+    <div><img class="ph s" src="../report/images/ask.png" alt="익명 질문 작성"><div class="cap">① 익명으로 질문</div></div>
+    <div><img class="ph s" src="../report/images/push.png" alt="알림 동의 배너"><div class="cap">② 알림 받기</div></div>
+    <div><img class="ph s" src="../report/images/post-after.png" alt="내 게시글"><div class="cap">③ 내 글 확인</div></div>
+    <div><img class="ph s" src="../report/images/expert.png" alt="전문가 질문"><div class="cap">④ 전문가에게 묻기</div></div>
+  </div>
+</section>
+
+<!-- 8. 사용성 평가 -->
+<section class="slide">
+  <div class="kicker">사용성 평가</div>
+  <h2>클로드 가상 평가 1번, 사람 3명에게 과제 3개</h2>
+  <div class="row" style="align-items:stretch;flex:0">
+    <div class="card" style="flex:1;text-align:center"><div class="big">3<span style="font-size:32px;color:var(--sub)">/3</span></div><p style="font-size:22px;font-weight:700;margin:20px 0 0">또래에게 익명으로 묻기</p></div>
+    <div class="card" style="flex:1;text-align:center"><div class="big">2<span style="font-size:32px;color:var(--sub)">/3</span></div><p style="font-size:22px;font-weight:700;margin:20px 0 0">언니 AI에게 묻고 용어 확인</p></div>
+    <div class="card" style="flex:1;text-align:center"><div class="big">2<span style="font-size:32px;color:var(--sub)">/3</span></div><p style="font-size:22px;font-weight:700;margin:20px 0 0">믿을 만한 글 찾아 읽기</p></div>
+  </div>
+  <p class="sub" style="margin-top:24px;font-size:18px">성공한 사람 수 · 과제 2의 P1은 녹취로 확인 안 됨 · 참가자 3명이라 더 확인이 필요해요</p>
+  <div class="src">ut/findings.md</div>
+</section>
+
+<!-- 9. 인사이트 I5 -->
+<section class="slide center">
+  <div class="kicker">사용성 평가 · 3명 모두</div>
+  <h2>익명이 쓰고 싶은 이유였어요</h2>
+  <p class="quote" style="max-width:960px">일단 익명이기도 하고 여기에 관련된 말만 있으니까 편하게 찾아볼 수 있을 것 같아요.</p>
+  <div class="who">P2</div>
+  <div class="src">ut/insights.md I5</div>
+</section>
+
+<!-- 10. 인사이트 I3 -->
+<section class="slide center">
+  <div class="kicker">사용성 평가 · 과제 3 실패</div>
+  <h2>"매거진"이라는 이름으로는<br>믿을 만한 글을 찾지 못했어요</h2>
+  <p class="quote" style="max-width:1080px;font-size:30px">전문가가 글을 쓰는 거랑 매거진이랑 거리가 좀 있는 느낌이라.</p>
+  <div class="who">P3 · 쉬움 2점</div>
+  <div class="src">ut/insights.md I3 · ut/findings.md F8</div>
+</section>
+
+<!-- 11. 인사이트 I2 -->
+<section class="slide">
+  <div class="kicker">사용성 평가</div>
+  <div class="row" style="gap:64px">
+    <div style="flex:1">
+      <h2>"전문가 검수"만으로는<br>어떤 전문가인지 궁금해했어요</h2>
+      <p class="quote" style="font-size:30px">이 글 쓰는 전문가 이거 전문가인지 아닌지 어떻게 알아?</p>
+      <div class="who">P3</div>
+    </div>
+    <img class="ph" src="../report/images/article.png" alt="매거진 아티클">
+  </div>
+  <div class="src">ut/insights.md I2 · ut/findings.md F5</div>
+</section>
+
+<!-- 12. 바꾼 것 F3 -->
+<section class="slide">
+  <div class="kicker">바꾼 것</div>
+  <h2 style="margin-bottom:20px">올린 뒤 내 글이 바로 보이게 했어요</h2>
+  <div class="row" style="justify-content:center;gap:48px;align-items:flex-start">
+    <div><img class="ph s" src="../report/images/post-before.png" alt="바꾸기 전"><div class="cap"><span class="badge">전</span> 남의 글이 보임</div></div>
+    <span class="arrow" style="align-self:center;font-size:44px">→</span>
+    <div><img class="ph s" src="../report/images/post-after.png" alt="바꾼 뒤"><div class="cap"><span class="badge grad">후</span> 내 글 + "질문을 올렸어요"</div></div>
+    <div style="align-self:center;max-width:300px"><p class="quote" style="font-size:28px">등록이 된 건가</p><div class="who">P1 · 클로드 C1·C2</div></div>
+  </div>
+  <div class="src">ut/findings.md F3</div>
+</section>
+
+<!-- 13. 바꾼 것 F2 -->
+<section class="slide">
+  <div class="kicker">바꾼 것</div>
+  <div class="row" style="gap:64px">
+    <div style="flex:1">
+      <h2>"아직 만들지 않은 화면"이던<br>성지식 사전을 만들었어요</h2>
+      <p class="sub">클로드 가상 평가에서 찾음 (C5)</p>
+    </div>
+    <img class="ph" src="../report/images/dictionary.png" alt="성지식 사전">
+  </div>
+  <div class="src">ut/findings.md F2</div>
+</section>
+
+<!-- 14. 바꾼 것 F13 -->
+<section class="slide">
+  <div class="kicker">바꾼 것</div>
+  <div class="row" style="gap:64px">
+    <div style="flex:1">
+      <h2>내 글을 다시 찾을<br>마이페이지를 만들었어요</h2>
+      <p class="quote" style="font-size:28px">마이 페이지 같은 게 있나</p>
+      <div class="who">P1</div>
+    </div>
+    <img class="ph" src="../report/images/mypage.png" alt="마이페이지">
+  </div>
+  <div class="src">ut/findings.md F13</div>
+</section>
+
+<!-- 15. 고친 것과 남은 것 -->
+<section class="slide">
+  <div class="kicker">바꾼 것</div>
+  <h2>고치기로 한 것 중 4개를 고쳤고, 6개가 남았어요</h2>
+  <div class="row" style="align-items:stretch;flex:0">
+    <div class="card" style="flex:1"><span class="badge peer">고침</span>
+      <p style="font-size:22px;line-height:1.9;margin:18px 0 0">F3 올린 뒤 내 글<br>F2 성지식 사전<br>F12 홈 카드마다 맞는 글<br>F13 마이페이지</p></div>
+    <div class="card" style="flex:1"><span class="badge">남음</span>
+      <p style="font-size:22px;line-height:1.9;margin:18px 0 0"><b>F8 "매거진" 이름</b> · F5 감수자 정보<br>F1 언니 AI 첫 대화 · F4 최근 상담<br>F6 쓰던 글 사라짐 · F7 이름 통일</p></div>
+  </div>
+  <div class="src">ut/findings.md · report/materials.md</div>
+</section>
+
+<!-- 16. 클로드와 일한 방식 -->
+<section class="slide">
+  <div class="kicker">클로드와 일한 방식</div>
+  <h2>초안은 클로드가, 결정은 우리가 했어요</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px">
+    <span class="chip">자료 지도</span><span class="arrow">→</span>
+    <span class="chip">서비스 플로우</span><span class="arrow">→</span>
+    <span class="chip">기획 점검</span><span class="arrow">→</span>
+    <span class="chip">디자인 화면</span><span class="arrow">→</span>
+    <span class="chip">평가 계획</span><span class="arrow">→</span>
+    <span class="chip">클로드 가상 평가</span><span class="arrow">→</span>
+    <span class="chip">평가 결과</span><span class="arrow">→</span>
+    <span class="chip">고치기</span>
+  </div>
+  <p class="sub" style="margin-top:48px">화면마다 "팀 판단", 문제마다 "결정 · 이유"를 파일에 남겼어요</p>
+  <div class="src">.claude/skills · design/screens.md · ut/findings.md</div>
+</section>
+
+<!-- 17. 클로드와 사람 -->
+<section class="slide">
+  <div class="kicker">클로드와 일한 방식</div>
+  <h2>과제를 실패하게 만든 문제는 사람 평가에서만 나왔어요</h2>
+  <div class="row" style="align-items:stretch;flex:0">
+    <div class="card" style="flex:1;text-align:center"><span class="badge ai">클로드만</span><div class="big" style="margin-top:24px">5</div><p class="sub" style="margin-top:14px">F1 F2 F4 F6 F7</p></div>
+    <div class="card" style="flex:1;text-align:center"><span class="badge grad">둘 다</span><div class="big" style="margin-top:24px">2</div><p class="sub" style="margin-top:14px">F3 F5</p></div>
+    <div class="card" style="flex:1;text-align:center;border:2px solid var(--main)"><span class="badge peer">사람만</span><div class="big" style="margin-top:24px">6</div><p class="sub" style="margin-top:14px"><b style="color:var(--main)">F8</b> F9 F10 F11 F12 F13</p></div>
+  </div>
+  <div class="src">ut/findings.md "클로드와 사람 비교"</div>
+</section>
+
+<!-- 18. 돌아보기 -->
+<section class="slide center">
+  <div class="kicker">돌아보기</div>
+  <p class="quote" style="max-width:1000px;font-size:40px">클로드는 화면을 빨리 만들었지만,<br>어떤 화면이 필요한지는 우리가 정해야 했다</p>
+  <div class="who">우리 팀</div>
+</section>
+
+</div>
+<div id="bar"></div><div id="num"></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')],stage=document.getElementById('stage');
+let i=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+  document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';
+  document.getElementById('num').textContent=(i+1)+' / '+slides.length;history.replaceState(null,'','#'+(i+1))}
+function fit(){const k=Math.min(innerWidth/1280,innerHeight/720)*.96;stage.style.transform=`translate(-50%,-50%) scale(${k})`}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}
+  else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1)});
+addEventListener('click',e=>show(e.clientX>innerWidth/2?i+1:i-1));
+addEventListener('resize',fit);fit();show(i);
+</script>
+</body>
+</html>

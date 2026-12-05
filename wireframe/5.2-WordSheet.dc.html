@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>단어 상세 창</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Noto Sans KR',system-ui,sans-serif;}
+a{color:inherit;text-decoration:none;}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: linear-gradient(180deg,#FDF1EF 0%,#F8F3F8 45%,#F4F1F9 100%); display: flex; flex-direction: column; position: relative; overflow: hidden">
+
+  <div style="padding: 18px 20px 10px; display: flex; flex-direction: column; gap: 12px; flex-shrink: 0">
+    <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 17px; color: #2B2236">성지식 단어사전</span><span style="font-size: 12px; color: #675E73">어려운 단어를 쉬운 말로 풀어 드려요</span></div>
+    <div style="display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid #E6DFEE; border-radius: 12px; padding: 10px 14px">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#675E73" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <span style="font-size: 13px; color: #8F87A0">궁금한 단어를 검색해보세요</span>
+    </div>
+    <div style="display: flex; gap: 8px; overflow-x: auto"><div style="padding: 7px 14px; border-radius: 999px; background: linear-gradient(135deg,#EEBAB7,#BAA8D6); color: #2B2236; font-weight: 700; font-size: 12px; flex-shrink: 0">전체</div><div style="padding: 7px 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E6DFEE; color: #675E73; font-size: 12px; flex-shrink: 0">생리</div><div style="padding: 7px 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E6DFEE; color: #675E73; font-size: 12px; flex-shrink: 0">피임</div><div style="padding: 7px 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E6DFEE; color: #675E73; font-size: 12px; flex-shrink: 0">임신</div><div style="padding: 7px 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E6DFEE; color: #675E73; font-size: 12px; flex-shrink: 0">몸</div><div style="padding: 7px 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E6DFEE; color: #675E73; font-size: 12px; flex-shrink: 0">관계</div></div>
+    <span style="font-size: 12px; color: #675E73">단어 24개 · 가나다순</span>
+  </div>
+
+  <div style="flex: 1; overflow-y: auto; padding: 0 20px 96px; display: flex; flex-direction: column; gap: 10px">
+    <a href="5.2-WordSheet.dc.html"><div style="background: #FFFFFF; border: 1px solid #ECE4EE; border-radius: 16px; padding: 14px; display: flex; gap: 12px; align-items: flex-start">
+      <span style="width: 48px; height: 48px; border-radius: 14px; background: #F1ECF8; flex-shrink: 0; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><rect x="9" y="12" width="30" height="27" rx="5" fill="#fff" stroke="#7D6191" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 12h20a5 5 0 0 1 5 5v3H9v-3a5 5 0 0 1 5-5z" fill="#EEBAB7" stroke="#7D6191" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M17 9v6M31 9v6" stroke="#7D6191" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="12" y="29.5" width="24" height="7" rx="3.5" fill="#D4C8E2" opacity=".75"/><circle cx="16" cy="26" r="1.7" fill="#B9A0CA"/><circle cx="24" cy="26" r="1.7" fill="#B9A0CA"/><circle cx="32" cy="26" r="1.7" fill="#B9A0CA"/><circle cx="16" cy="33" r="1.7" fill="#B9A0CA"/><circle cx="24" cy="33" r="1.7" fill="#B9A0CA"/></svg></span>
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+        <div style="display: flex; align-items: center; gap: 8px"><b style="font-size: 16px; color: #2B2236; white-space: nowrap">가임기</b><span style="margin-left: auto; font-size: 12px; font-weight: 700; color: #5E4E8E; background: #F1ECF8; padding: 2px 8px; border-radius: 999px; white-space: nowrap">임신</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8F87A0" stroke-width="2" style="flex-shrink: 0"><polyline points="9 6 15 12 9 18"></polyline></svg></div>
+        <p style="margin: 0; font-size: 13px; color: #675E73; line-height: 1.55">임신이 될 수 있는 기간이에요. 배란일 앞뒤 며칠을 말해요.</p>
+      </div>
+    </div></a>
+    <a href="5.2-WordSheet.dc.html"><div style="background: #FFFFFF; border: 1px solid #ECE4EE; border-radius: 16px; padding: 14px; display: flex; gap: 12px; align-items: flex-start">
+      <span style="width: 48px; height: 48px; border-radius: 14px; background: #E9F3EA; flex-shrink: 0; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><rect x="13" y="6" width="20" height="35" rx="5" fill="#fff" stroke="#7D6191" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><rect x="16.5" y="12" width="13" height="8" rx="4" fill="#D4C8E2"/><rect x="16.5" y="23" width="9" height="6" rx="3" fill="#EFEAF4"/><circle cx="34" cy="34" r="7.5" fill="#FAD9CE" stroke="#7D6191" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M34 30.5v4M34 37.4v.1" stroke="#7D6191" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+        <div style="display: flex; align-items: center; gap: 8px"><b style="font-size: 16px; color: #2B2236; white-space: nowrap">그루밍</b><span style="font-size: 12px; color: #8F87A0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0">온라인 그루밍</span><span style="margin-left: auto; font-size: 12px; font-weight: 700; color: #5E4E8E; background: #F1ECF8; padding: 2px 8px; border-radius: 999px; white-space: nowrap">관계</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8F87A0" stroke-width="2" style="flex-shrink: 0"><polyline points="9 6 15 12 9 18"></polyline></svg></div>
+        <p style="margin: 0; font-size: 13px; color: #675E73; line-height: 1.55">친해진 척 믿음을 쌓은 뒤 성적으로 이용하려는 행동이에요.</p>
+      </div>
+    </div></a>
+    <a href="5.2-WordSheet.dc.html"><div style="background: #FFFFFF; border: 1px solid #ECE4EE; border-radius: 16px; padding: 14px; display: flex; gap: 12px; align-items: flex-start">
+      <span style="width: 48px; height: 48px; border-radius: 14px; background: #FBEFF3; flex-shrink: 0; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path d="M17 17q-5-4-9 0M31 17q5-4 9 0" fill="none" stroke="#F6CFCB" stroke-width="3" stroke-linecap="round"/><ellipse cx="7.5" cy="23" rx="4.5" ry="3.6" fill="#B9A0CA" stroke="#7D6191" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="40.5" cy="23" rx="4.5" ry="3.6" fill="#B9A0CA" stroke="#7D6191" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M17 17q7-3 14 0q2 9-4 15l-1 5h-4l-1-5q-6-6-4-15z" fill="#FCE6E2" stroke="#7D6191" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+        <div style="display: flex; align-items: center; gap: 8px"><b style="font-size: 16px; color: #2B2236; white-space: nowrap">난소</b><span style="margin-left: auto; font-size: 12px; font-weight: 700; color: #675E73; background: #EFEAF4; padding: 2px 8px; border-radius: 999px; white-space: nowrap">몸</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8F87A0" stroke-width="2" style="flex-shrink: 0"><polyline points="9 6 15 12 9 18"></polyline></svg></div>
+        <p style="margin: 0; font-size: 13px; color: #675E73; line-height: 1.55">자궁 양옆에 있는 기관으로, 난자를 키우고 여성호르몬을 만들어요.</p>
+      </div>
+    </div></a>
+    <a href="5.2-WordSheet.dc.html"><div style="background: #FFFFFF; border: 1px solid #ECE4EE; border-radius: 16px; padding: 14px; display: flex; gap: 12px; align-items: flex-start">
+      <span style="width: 48px; height: 48px; border-radius: 14px; background: #FCE9E6; flex-shrink: 0; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path d="M24 8C24 8 13 21 13 29a11 11 0 0 0 22 0C35 21 24 8 24 8z" fill="#CFE0EE" stroke="#7D6191" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="19.5" cy="28" rx="2" ry="3.6" fill="#fff" opacity=".9"/><path d="M37 8l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="#fff" stroke="#7D6191" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+        <div style="display: flex; align-items: center; gap: 8px"><b style="font-size: 16px; color: #2B2236; white-space: nowrap">냉</b><span style="font-size: 12px; color: #8F87A0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0">질 분비물</span><span style="margin-left: auto; font-size: 12px; font-weight: 700; color: #3F7347; background: #E9F3EA; padding: 2px 8px; border-radius: 999px; white-space: nowrap">생리</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8F87A0" stroke-width="2" style="flex-shrink: 0"><polyline points="9 6 15 12 9 18"></polyline></svg></div>
+        <p style="margin: 0; font-size: 13px; color: #675E73; line-height: 1.55">질을 깨끗하고 촉촉하게 지켜 주는 자연스러운 분비물이에요. 색이 노랗거나 초록빛이고 냄새·가려움이 심하면 진료를 받아 보세요.</p>
+      </div>
+    </div></a>
+    <a href="5.2-WordSheet.dc.html"><div style="background: #FFFFFF; border: 1px solid #ECE4EE; border-radius: 16px; padding: 14px; display: flex; gap: 12px; align-items: flex-start">
+      <span style="width: 48px; height: 48px; border-radius: 14px; background: #E9F3EA; flex-shrink: 0; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path d="M24 39C14 32 9 26 9 20a7.5 7.5 0 0 1 15-2 7.5 7.5 0 0 1 15 2c0 6-5 12-15 19z" fill="#EEBAB7" stroke="#7D6191" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><g transform="rotate(-35 24 24)"><rect x="13" y="20" width="22" height="8.5" rx="4.2" fill="#fff" stroke="#7D6191" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="22" cy="24.2" r=".9" fill="#B9A0CA"/><circle cx="26" cy="24.2" r=".9" fill="#B9A0CA"/></g></svg></span>
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+        <div style="display: flex; align-items: center; gap: 8px"><b style="font-size: 16px; color: #2B2236; white-space: nowrap">데이트 폭력</b><span style="margin-left: auto; font-size: 12px; font-weight: 700; color: #5E4E8E; background: #F1ECF8; padding: 2px 8px; border-radius: 999px; white-space: nowrap">관계</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8F87A0" stroke-width="2" style="flex-shrink: 0"><polyline points="9 6 15 12 9 18"></polyline></svg></div>
+        <p style="margin: 0; font-size: 13px; color: #675E73; line-height: 1.55">때리는 것만이 아니에요. 휴대폰 검사, 연락 강요, 옷차림 간섭, 원하지 않는 스킨십도 데이트 폭력이 될 수 있어요.</p>
+      </div>
+    </div></a>
+    <a href="5.2-WordSheet.dc.html"><div style="background: #FFFFFF; border: 1px solid #ECE4EE; border-radius: 16px; padding: 14px; display: flex; gap: 12px; align-items: flex-start">
+      <span style="width: 48px; height: 48px; border-radius: 14px; background: #E9F3EA; flex-shrink: 0; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path d="M16 9h12a8 8 0 0 1 0 16h-9l-5 4v-4.6A8 8 0 0 1 16 9z" fill="#D4C8E2" stroke="#7D6191" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 20h12a8 8 0 0 1 8 8 8 8 0 0 1-4 7v5l-5-4h-11a8 8 0 0 1 0-16z" fill="#FAD9CE" stroke="#7D6191" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M25 28l3 3 6-6" fill="none" stroke="#7D6191" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+        <div style="display: flex; align-items: center; gap: 8px"><b style="font-size: 16px; color: #2B2236; white-space: nowrap">동의</b><span style="margin-left: auto; font-size: 12px; font-weight: 700; color: #5E4E8E; background: #F1ECF8; padding: 2px 8px; border-radius: 999px; white-space: nowrap">관계</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8F87A0" stroke-width="2" style="flex-shrink: 0"><polyline points="9 6 15 12 9 18"></polyline></svg></div>
+        <p style="margin: 0; font-size: 13px; color: #675E73; line-height: 1.55">스킨십이든 뭐든, 그 순간 상대가 "좋다"고 분명히 표현한 것만 동의예요. 망설임이나 침묵은 동의가 아니에요.</p>
+      </div>
+    </div></a>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; background: #FFFFFF; border-top: 1px solid #ECE4EE; padding: 10px 0 20px">
+    <a href="Home.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8F87A0" stroke-width="2"><path d="M3 11l9-8 9 8"></path><path d="M5 10v10h5v-6h4v6h5V10"></path></svg>
+      <span style="font-size: 12px; color: #8F87A0">홈</span>
+    </a>
+    <a href="QnA.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8F87A0" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-8.9 8.4 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"></path></svg>
+      <span style="font-size: 12px; color: #8F87A0">커뮤니티</span>
+    </a>
+    <a href="Counsel.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8F87A0" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+      <span style="font-size: 12px; color: #8F87A0">AI Q&A</span>
+    </a>
+    <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#5E4E8E" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 1 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"></path></svg>
+      <span style="font-size: 12px; font-weight: 700; color: #5E4E8E">단어사전</span>
+    </div>
+    <a href="6.0-MyPage.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8F87A0" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+      <span style="font-size: 12px; color: #8F87A0">마이페이지</span>
+    </a>
+  </div>
+
+  <div style="position: absolute; inset: 0; background: rgba(43, 34, 54, 0.45)"></div>
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; top: 70px; background: #FFFFFF; border-radius: 24px 24px 0 0; padding: 10px 20px 24px; display: flex; flex-direction: column; gap: 14px; overflow: hidden">
+    <span style="width: 40px; height: 4px; border-radius: 2px; background: #DCD3E6; align-self: center; flex-shrink: 0"></span>
+    <div style="background: #FCE9E6; border-radius: 16px; padding: 12px; display: flex; justify-content: center; flex-shrink: 0"><svg width="100%" height="150" class="dia" width="320" height="170" viewBox="0 0 320 170" role="img" aria-label="자궁과 난소 그림"><path d="M134 58C112 44 92 40 80 54M186 58C208 44 228 40 240 54" fill="none" stroke="#F2C4BF" stroke-width="7" stroke-linecap="round"></path><path d="M80 54q-9-3-11 5M80 54q-10 3-7 11M240 54q9-3 11 5M240 54q10 3 7 11" fill="none" stroke="#F2C4BF" stroke-width="3" stroke-linecap="round"></path><ellipse cx="86" cy="82" rx="15" ry="10" fill="#B9A0CA" stroke="#7D6191" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"></ellipse><ellipse cx="234" cy="82" rx="15" ry="10" fill="#B9A0CA" stroke="#7D6191" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"></ellipse><path d="M132 52Q160 42 188 52Q194 86 172 112L168 130Q160 136 152 130L148 112Q126 86 132 52Z" fill="#FBE3DF" stroke="#7D6191" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"></path><path d="M144 60Q160 55 176 60Q175 84 163 102L157 102Q145 84 144 60Z" fill="#fff" opacity=".85"></path><rect x="151" y="132" width="18" height="22" rx="7" fill="#FCE9E6" stroke="#7D6191" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"></rect><circle cx="226" cy="63" r="9" fill="none" stroke="#B9A0CA" stroke-width="1.3" stroke-dasharray="2 2.5"></circle><circle cx="226" cy="63" r="4.6" fill="#fff" stroke="#7D6191" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"></circle><path d="M236 73Q236 68 231 66" fill="none" stroke="#7D6191" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2.5 2.5"></path><text x="100" y="32" text-anchor="middle" font-size="12" fill="#675E73" font-weight="400">나팔관</text><text x="86" y="110" text-anchor="middle" font-size="12" fill="#5E4E8E" font-weight="800">난소</text><text x="234" y="110" text-anchor="middle" font-size="12" fill="#5E4E8E" font-weight="800">난소</text><path d="M180 112L204 134" stroke="#B9A0CA" stroke-width="1"></path><text x="208" y="140" text-anchor="start" font-size="12" fill="#675E73" font-weight="400">자궁</text><path d="M169 148L188 158" stroke="#B9A0CA" stroke-width="1"></path><text x="192" y="163" text-anchor="start" font-size="12" fill="#675E73" font-weight="400">질</text></svg></div>
+    <p style="margin: -6px 0 0; font-size: 12px; color: #675E73">난소에서 나온 난자가 나팔관으로 들어가요.</p>
+    <div style="display: flex; gap: 6px"><span style="font-size: 12px; font-weight: 700; color: #3F7347; background: #E9F3EA; padding: 2px 8px; border-radius: 999px">생리</span><span style="font-size: 12px; font-weight: 700; color: #3F6587; background: #E9F0F6; padding: 2px 8px; border-radius: 999px">전문가 검수</span></div>
+    <b style="font-size: 22px; color: #2B2236">배란</b>
+    <p style="margin: 0; font-size: 14px; color: #2B2236; line-height: 1.65">난소에서 자란 난자가 밖으로 나오는 것을 배란이라고 해요. 나온 난자가 정자를 만나면 임신이 될 수 있어요.</p>
+    <div style="background: #F1ECF8; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px"><b style="font-size: 14px; color: #5E4E8E">알아두면 좋아요</b><ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px"><li style="margin: 0; font-size: 13.5px; color: #2B2236; line-height: 1.6">배란은 생리 주기 중간쯤에 일어나.</li><li style="margin: 0; font-size: 13.5px; color: #2B2236; line-height: 1.6">스트레스를 많이 받으면 배란이 늦어져서 생리도 늦어질 수 있어.</li></ul></div>
+    <div style="display: flex; flex-direction: column; gap: 8px"><b style="font-size: 13px; color: #675E73">관련 단어</b><div style="display: flex; gap: 8px; flex-wrap: wrap"><span style="padding: 8px 14px; border-radius: 999px; font-size: 13px; background: #FFFFFF; border: 1px solid #E6DFEE; color: #675E73">배란일</span><span style="padding: 8px 14px; border-radius: 999px; font-size: 13px; background: #FFFFFF; border: 1px solid #E6DFEE; color: #675E73">난소</span><span style="padding: 8px 14px; border-radius: 999px; font-size: 13px; background: #FFFFFF; border: 1px solid #E6DFEE; color: #675E73">가임기</span></div></div>
+    <a href="Library.dc.html" style="margin-top: auto"><div style="border: 1px solid #E6DFEE; border-radius: 999px; padding: 14px; text-align: center; font-size: 14.5px; font-weight: 700; color: #2B2236">닫기</div></a>
+    <span style="font-size: 12px; color: #8F87A0; text-align: center; margin-top: -6px">손잡이를 아래로 끌어내려도 닫혀요</span>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

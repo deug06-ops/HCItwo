@@ -5,7 +5,7 @@
     "v": 1,
     "at": "2026-11-13T04:00:00Z"
   },
-  "title": "모바일웹 와이어프레임 (가제)",
+  "title": "모바일웹 와이어프레임 (있잖아)",
   "launch": {
     "view": "canvas"
   },
@@ -16,7 +16,7 @@
       "y": 0,
       "w": 390,
       "h": 844,
-      "title": "1.0 온보딩 · 본인인증",
+      "title": "1.0 온보딩 · 나이대 선택",
       "is_interactive": true
     },
     "Home.dc.html": {
@@ -72,7 +72,7 @@
       "y": 4400,
       "w": 390,
       "h": 844,
-      "title": "5.0 성지식 사전",
+      "title": "5.0 성지식 단어사전",
       "is_interactive": true
     },
     "4.2-ExpertAsk.dc.html": {
@@ -136,7 +136,7 @@
       "y": 0,
       "w": 390,
       "h": 844,
-      "title": "1.2 튜토리얼 2/3 · 어디에 물어볼까",
+      "title": "1.2 튜토리얼 2/3 · 어디로 갈까",
       "is_interactive": true
     },
     "1.2-Tutorial-3.dc.html": {
@@ -160,7 +160,7 @@
       "y": 4400,
       "w": 390,
       "h": 844,
-      "title": "5.1 용어 설명 창",
+      "title": "5.1 용어 설명 창 (아래 시트)",
       "is_interactive": true
     },
     "3.1-Photo.dc.html": {
@@ -182,7 +182,7 @@
     "3.0-Senior.dc.html": {
       "h": 844,
       "is_interactive": true,
-      "title": "3.0 커뮤니티 · 만 19세 이상 선배 시점",
+      "title": "3.0 커뮤니티 · 만 19세 이상 언니 시점",
       "w": 390,
       "x": 470,
       "y": 2200
@@ -190,7 +190,7 @@
     "3.2-Senior.dc.html": {
       "h": 844,
       "is_interactive": true,
-      "title": "3.2 커뮤니티 게시글 · 선배 시점",
+      "title": "3.2 커뮤니티 게시글 · 언니 시점",
       "w": 390,
       "x": 3290,
       "y": 2200
@@ -266,11 +266,54 @@
       "h": 844,
       "title": "0.0 로고 (첫 화면)",
       "is_interactive": true
+    },
+    "1.1-Verify.dc.html": {
+      "x": 2820,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "1.1 휴대폰 본인인증 · 정보 입력",
+      "is_interactive": true
+    },
+    "1.1-Code.dc.html": {
+      "x": 3290,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "1.1 휴대폰 본인인증 · 인증번호 입력",
+      "is_interactive": true
+    },
+    "1.0-AgeMismatch.dc.html": {
+      "x": 3760,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "1.0 나이대가 다를 때",
+      "is_interactive": true
+    },
+    "3.2-Reply.dc.html": {
+      "x": 5170,
+      "y": 2200,
+      "w": 390,
+      "h": 844,
+      "title": "3.2 커뮤니티 게시글 · 답글 바로 달기",
+      "is_interactive": true
+    },
+    "5.2-WordSheet.dc.html": {
+      "x": 940,
+      "y": 4400,
+      "w": 390,
+      "h": 844,
+      "title": "5.2 단어 상세 창",
+      "is_interactive": true
     }
   },
   "order": [
     "0.0-Splash.dc.html",
     "Main.dc.html",
+    "1.1-Verify.dc.html",
+    "1.1-Code.dc.html",
+    "1.0-AgeMismatch.dc.html",
     "1.2-Tutorial-1.dc.html",
     "1.2-Tutorial-2.dc.html",
     "1.2-Tutorial-3.dc.html",
@@ -288,6 +331,7 @@
     "3.2-Waiting.dc.html",
     "3.2-Senior.dc.html",
     "3.2-Peer.dc.html",
+    "3.2-Reply.dc.html",
     "3.3-PushBanner.dc.html",
     "3.4-Report.dc.html",
     "Counsel.dc.html",
@@ -296,6 +340,7 @@
     "4.2-Sent.dc.html",
     "Library.dc.html",
     "5.1-TermPopup.dc.html",
+    "5.2-WordSheet.dc.html",
     "6.0-MyPage.dc.html",
     "6.1-MyPosts.dc.html",
     "6.2-Bookmarks.dc.html",
@@ -306,7 +351,7 @@
     "t1": {
       "x": 0,
       "y": -260,
-      "text": "모바일웹 와이어프레임 · 있잖아 — 커뮤니티·AI Q&A·매거진·성지식 사전 4대 축, 만 14세부터 이용 가능 (기획서 v3 반영)",
+      "text": "모바일웹 와이어프레임 · 있잖아 — 커뮤니티·AI Q&A·매거진·성지식 단어사전 4대 축, 만 14세부터 이용 가능 (기획서 v3 · 최종 목업 반영)",
       "kind": "title1"
     },
     "r1": {
@@ -336,7 +381,7 @@
     "r5": {
       "x": 0,
       "y": 4280,
-      "text": "5  성지식 사전",
+      "text": "5  성지식 단어사전",
       "kind": "title1"
     },
     "r6": {

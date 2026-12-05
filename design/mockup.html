@@ -1016,6 +1016,6 @@ window.NAV=[];const NOSTACK=["splash","push","term","tutorial","tutorial-2","tut
 function goBack(fb){NAV.pop();const prev=NAV[NAV.length-1];if(prev){window.__back=true;location.hash=prev}else location.hash=fb||"home"}
 document.addEventListener("click",e=>{const a=e.target.closest("a.back");if(!a)return;e.preventDefault();goBack((a.getAttribute("href")||"#home").slice(1))});
 function show(){const id=decodeURIComponent(location.hash.slice(1));const t=S.find(s=>s.id===id)||S.find(s=>s.id==="splash")||S[0];if(window.__back)window.__back=false;else if(!NOSTACK.includes(t.id)&&NAV[NAV.length-1]!==t.id)NAV.push(t.id);const base=t.dataset.over&&S.find(s=>s.id===t.dataset.over);S.forEach(s=>s.classList.toggle("on",s===t||s===base));window.scrollTo(0,0)}
-if(location.hash)history.replaceState(null,"",location.pathname+location.search);
+try{if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(e){}
 addEventListener("hashchange",show);show();
 </script></body></html>

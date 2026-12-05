@@ -752,8 +752,11 @@ button,a{touch-action:manipulation}
   function pvConfirm(){if(pvLeft<0){$('pvErr2').textContent='입력 시간이 지났어요. 인증번호를 다시 받아 주세요.';$('pvErr2').hidden=false;return}
     if($('pvCode').value!==pvCodeV){$('pvErr2').textContent='인증번호가 맞지 않아요. 다시 확인해 주세요.';$('pvErr2').hidden=false;return}
     const a=pvAge().age;pvClose();if(a<14){location.hash='under14';return}
-    const g=a>=19?'19+':'14-18';setAge(g);
-    toast(g!==q10Age?'인증한 나이에 맞춰 '+(g==='19+'?'만 19세 이상으로':'만 14~18세로')+' 정했어요':'본인인증을 마쳤어요 · '+(g==='19+'?'만 19세 이상':'만 14~18세'));
+    const g=a>=19?'19+':'14-18';
+    if(g!==q10Age){const L=g==='19+'?'만 19세 이상':'만 14~18세';q10Age=null;document.querySelectorAll('.q10age').forEach(x=>x.setAttribute('aria-checked','false'));q10Ready();
+      $('q10Err').innerHTML='고른 나이대와 인증한 나이가 달라서 진행할 수 없어요.<br>위에서 <b>'+L+'</b> 카드를 골라 다시 인증해 주세요.';$('q10Err').hidden=false;
+      $('q10Err').scrollIntoView({block:'center'});return}
+    setAge(g);toast('본인인증을 마쳤어요 · '+(g==='19+'?'만 19세 이상':'만 14~18세'));
     setTimeout(()=>location.hash=$('tutorial')?'tutorial':'home',1300)}
   function q10Reset(){q10Age=null;document.querySelectorAll('.q10age').forEach(x=>x.setAttribute('aria-checked','false'));if($('q10Agree').getAttribute('aria-pressed')==='true')q10Toggle();q10Ready();
     ['pvName','pvBirth','pvSex','pvPhone','pvCode'].forEach(i=>$(i).value='');document.querySelectorAll('#pvTel .chip').forEach(c=>c.classList.remove('on'));pvCheck();pvClose()}

@@ -91,15 +91,36 @@ body{background:var(--bg)}
 .mrow .v{margin-left:auto;color:var(--sub);font-size:13px;display:flex;align-items:center;gap:4px}
 .mgroup{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .mgroup .mrow{border-radius:0}
-.screen.tut{position:absolute;inset:0;min-height:0!important;z-index:9;display:none;pointer-events:auto;touch-action:none;overscroll-behavior:contain}
+.screen.tut{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:100dvh;min-height:0!important;z-index:9;display:none;pointer-events:auto;touch-action:none;overscroll-behavior:contain}
 .screen.tut.on{display:block}
-.tut-spot{position:absolute;border-radius:16px;box-shadow:0 0 0 2px #fff,0 0 0 9999px rgba(43,34,54,.62);transition:all .2s}
-.tut-card{position:absolute;left:16px;right:16px;background:var(--surface);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 12px 30px rgba(0,0,0,.25);pointer-events:auto}
-.tut-card .r{display:flex;gap:8px;font-size:13px;line-height:1.5}
-.tut-card .r b{flex-shrink:0;color:var(--main)}
-.tut-card .r span{color:var(--sub)}
-.tut-foot{display:flex;align-items:center;justify-content:space-between;margin-top:2px}
+.tut-dim{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tut-dim .shade{fill:rgba(32,24,44,.74)}
+.tut-ring{position:absolute;border-radius:18px;border:2px solid #fff;box-shadow:0 0 0 6px rgba(238,186,183,.45),0 0 28px rgba(186,168,214,.7);pointer-events:none;animation:tutPulse 2s ease-in-out infinite}
+@keyframes tutPulse{0%,100%{box-shadow:0 0 0 5px rgba(238,186,183,.45),0 0 24px rgba(186,168,214,.6)}50%{box-shadow:0 0 0 10px rgba(238,186,183,.18),0 0 34px rgba(186,168,214,.85)}}
+.tut-card{position:absolute;left:16px;right:16px;background:var(--surface);border-radius:22px;padding:18px 18px 12px;display:flex;flex-direction:column;gap:14px;box-shadow:0 18px 40px rgba(20,12,30,.35);pointer-events:auto;animation:tutIn .28s ease-out}
+@keyframes tutIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.tut-arrow{position:absolute;width:16px;height:16px;background:var(--surface);transform:rotate(45deg);border-radius:3px}
+.tut-head{display:flex;align-items:center;justify-content:space-between}
+.tut-dots{display:flex;gap:6px;align-items:center}
+.tut-dots i{display:block;width:8px;height:8px;border-radius:999px;background:var(--mute)}
+.tut-dots i.on{width:22px;background:var(--grad)}
+.tut-step{font-size:12px;font-weight:700;color:var(--main)}
+.tut-title{display:flex;flex-direction:column;gap:4px}
+.tut-title b{font-size:17px;font-weight:700;line-height:1.4}
+.tut-title span{font-size:13px;color:var(--sub);line-height:1.5}
+.tut-list{display:flex;flex-direction:column;gap:10px}
+.tut-row{display:flex;gap:12px;align-items:center}
+.tut-ic{width:36px;height:36px;border-radius:12px;background:var(--main-soft);color:var(--main);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tut-ic .ico{width:18px;height:18px}
+.tut-row div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.tut-row b{font-size:14px;font-weight:700}
+.tut-row span{font-size:13px;color:var(--sub);line-height:1.45}
+.tut-tip{display:flex;gap:8px;align-items:flex-start;background:var(--accent-soft);color:var(--accent);border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.5}
+.tut-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px}
 .tut-foot a.skip{font-size:13px;color:var(--sub);min-height:44px;display:flex;align-items:center;padding:0 4px}
+.tut-foot .btn{width:auto;padding:0 20px;gap:6px}
+@media (max-height:700px){.tut-card{gap:10px;padding:14px 16px 8px}.tut-list{gap:6px}.tut-ic{width:30px;height:30px}.tut-title span{display:none}}
+@media (prefers-reduced-motion:reduce){.tut-ring,.tut-card{animation:none}}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{-webkit-tap-highlight-color:transparent}
 .input,.search input{font-size:16px}
@@ -335,7 +356,7 @@ button,a{touch-action:manipulation}
     </svg>
   </div>
   </a>
-  <script>(function(){let t;const go=()=>{clearTimeout(t);if(document.getElementById('splash').classList.contains('on'))t=setTimeout(()=>{if(document.getElementById('splash').classList.contains('on'))location.hash='verify'},3000)};addEventListener('hashchange',go);addEventListener('load',go)})()</script>
+  <script>(function(){let t;const go=()=>{clearTimeout(t);if(document.getElementById('splash').classList.contains('on'))t=setTimeout(()=>{if(document.getElementById('splash').classList.contains('on'))location.hash='verify'},3500)};addEventListener('hashchange',go);addEventListener('load',go)})()</script>
 </section>
 <section class="screen has-tab" id="home">
   <div class="wrap">
@@ -884,37 +905,43 @@ appRender();
 q32Sample(0);
 openArt("생리 주기, 왜 매달 조금씩 다를까?");
 </script>
-<section class="screen tut" id="tutorial" data-over="home" data-target='[id="home"] .tabbar' data-place="above"><div class="tut-spot"></div><div class="tut-card"><span class="badge" style="align-self:flex-start">튜토리얼 1 / 3</span><b style="font-size:17px">아래 메뉴로 다섯 곳을 오가요</b><div style="display:flex;flex-direction:column;gap:6px"><div class="r"><b>홈</b><span>이번 주 매거진: 연애·몸·관계 이야기 (전문가 감수)</span></div><div class="r"><b>커뮤니티</b><span>익명으로 묻고 또래의 경험을 들어요</span></div><div class="r"><b>AI Q&amp;A</b><span>언니 AI에게 바로, 전문가에게 1:1로 물어요</span></div><div class="r"><b>사전</b><span>어려운 말을 쉬운 말로 찾아봐요</span></div><div class="r"><b>마이페이지</b><span>내 글, 매거진 북마크, 문의하기를 모아 봐요</span></div></div><div class="tut-foot"><a href="#tutorial-3" class="skip">건너뛰기</a><a href="#tutorial-2" class="btn" style="width:auto;padding:0 22px">다음</a></div></div></section>
-<section class="screen tut" id="tutorial-2" data-over="home" data-target='[id="home"] .grid2' data-place="below"><div class="tut-spot"></div><div class="tut-card"><span class="badge" style="align-self:flex-start">튜토리얼 2 / 3</span><b style="font-size:17px">이럴 땐 여기에 물어봐요</b><div style="display:flex;flex-direction:column;gap:6px"><div class="r"><b>또래 경험</b><span>"다들 이런 적 있어요?" → 커뮤니티</span></div><div class="r"><b>바로 답</b><span>24시간 언니 AI → AI Q&amp;A</span></div><div class="r"><b>몸·건강 걱정</b><span>전문가에게 1:1 → AI Q&amp;A</span></div></div><span class="meta" style="font-size:12px;line-height:1.5">커뮤니티에 건강 고민을 쓰면 등록 전에 AI가 전문가를 권해요.</span><div class="tut-foot"><a href="#tutorial-3" class="skip">건너뛰기</a><a href="#tutorial-3" class="btn" style="width:auto;padding:0 22px">다음</a></div></div></section>
-<section class="screen tut" id="tutorial-3" data-over="post" data-target='[id="post"] .topbar .act' data-place="below"><div class="tut-spot"></div><div class="tut-card"><span class="badge" style="align-self:flex-start">튜토리얼 3 / 3</span><b style="font-size:17px">이런 글을 보면 신고해 주세요</b><div style="display:flex;flex-direction:column;gap:6px"><div class="r"><b>검열</b><span>부적절한 글·사진은 AI 검열로 올라가지 않아요</span></div><div class="r"><b>신고</b><span>사진을 첨부해 신고할 수 있어요. 검토 후 승인되면 작성자는 이용이 정지돼요</span></div><div class="r"><b>익명</b><span>모든 활동은 닉네임 없이 "익명"으로 보여요</span></div></div><div class="tut-foot"><span></span><a href="#home" class="btn" style="width:auto;padding:0 22px" onclick="toast('이제 시작해요!')">시작하기</a></div></div></section>
+<section class="screen tut" id="tutorial" data-over="home" data-target='[id="home"] .tabbar' data-place="above" role="dialog" aria-label="튜토리얼 1/3"><div class="tut-ring"></div><div class="tut-card"><span class="tut-arrow"></span><div class="tut-head"><div class="tut-dots"><i class="on"></i><i class=""></i><i class=""></i></div><span class="tut-step">1 / 3</span></div><div class="tut-title"><b>아래 메뉴로 다섯 곳을 오가요</b><span>어느 화면에서든 아래 메뉴를 누르면 바로 이동해요</span></div><div class="tut-list"><div class="tut-row"><span class="tut-ic"><svg class="ico" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></span><div><b>홈</b><span>전문가가 감수한 이번 주 매거진</span></div></div><div class="tut-row"><span class="tut-ic"><svg class="ico" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.9 8.4 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"/></svg></span><div><b>커뮤니티</b><span>익명으로 묻고 또래의 경험 듣기</span></div></div><div class="tut-row"><span class="tut-ic"><svg class="ico" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><div><b>AI Q&amp;A</b><span>언니 AI에게 바로, 전문가에게 1:1로</span></div></div><div class="tut-row"><span class="tut-ic"><svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 1 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/></svg></span><div><b>사전</b><span>어려운 말을 쉬운 말로 찾아보기</span></div></div><div class="tut-row"><span class="tut-ic"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><div><b>마이페이지</b><span>내 글·매거진 북마크·문의하기</span></div></div></div><div class="tut-foot"><a href="#tutorial-3" class="skip">건너뛰기</a><a href="#tutorial-2" class="btn">다음<svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></section>
+<section class="screen tut" id="tutorial-2" data-over="home" data-target='[id="home"] .grid2' data-place="below" role="dialog" aria-label="튜토리얼 2/3"><div class="tut-ring"></div><div class="tut-card"><span class="tut-arrow"></span><div class="tut-head"><div class="tut-dots"><i class=""></i><i class="on"></i><i class=""></i></div><span class="tut-step">2 / 3</span></div><div class="tut-title"><b>이럴 땐 여기에 물어봐요</b><span>고민에 맞는 곳을 고르면 더 빨리 답을 얻어요</span></div><div class="tut-list"><div class="tut-row"><span class="tut-ic"><svg class="ico" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.9 8.4 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"/></svg></span><div><b>또래 경험이 궁금할 때</b><span>"다들 이런 적 있어요?" → 커뮤니티</span></div></div><div class="tut-row"><span class="tut-ic"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/></svg></span><div><b>지금 바로 답이 필요할 때</b><span>24시간 언니 AI → AI Q&amp;A</span></div></div><div class="tut-row"><span class="tut-ic"><svg class="ico" viewBox="0 0 24 24"><path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M11 14v2a4 4 0 0 0 8 0v-2"/><circle cx="19" cy="12" r="2"/></svg></span><div><b>몸·건강이 걱정될 때</b><span>전문가에게 1:1 → AI Q&amp;A</span></div></div></div><div class="tut-tip"><svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><span>커뮤니티에 건강 고민을 쓰면 등록하기 전에 AI가 전문가를 권해요.</span></div><div class="tut-foot"><a href="#tutorial-3" class="skip">건너뛰기</a><a href="#tutorial-3" class="btn">다음<svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></section>
+<section class="screen tut" id="tutorial-3" data-over="post" data-target='[id="post"] .topbar .act' data-place="below" role="dialog" aria-label="튜토리얼 3/3"><div class="tut-ring"></div><div class="tut-card"><span class="tut-arrow"></span><div class="tut-head"><div class="tut-dots"><i class=""></i><i class=""></i><i class="on"></i></div><span class="tut-step">3 / 3</span></div><div class="tut-title"><b>이런 글을 보면 신고해 주세요</b><span>모두가 안심하고 이야기할 수 있게 함께 지켜요</span></div><div class="tut-list"><div class="tut-row"><span class="tut-ic"><svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>AI 검열</b><span>부적절한 글·사진은 올라가지 않아요</span></div></div><div class="tut-row"><span class="tut-ic"><svg class="ico" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg></span><div><b>신고</b><span>사진을 첨부해 신고할 수 있어요. 승인되면 작성자는 이용이 정지돼요</span></div></div><div class="tut-row"><span class="tut-ic"><svg class="ico" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>익명</b><span>모든 활동은 닉네임 없이 "익명"으로 보여요</span></div></div></div><div class="tut-foot"><span></span><a href="#home" class="btn" onclick="toast('이제 시작해요!')">시작하기<svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></section>
 <script>
 {
-  let tutBase=null;
-  function tutUnlock(){document.documentElement.style.overflow='';document.body.style.overflow='';if(tutBase){tutBase.style.overflow='';tutBase=null}}
+  let tutBase=null,tutShift=null;
+  document.querySelectorAll('.screen.tut').forEach((t,i)=>{
+    t.insertAdjacentHTML('afterbegin','<svg class="tut-dim" aria-hidden="true"><defs><mask id="tutMask'+i+'"><rect width="100%" height="100%" fill="#fff"/><rect class="hole" rx="18" fill="#000"/></mask></defs><rect class="shade" width="100%" height="100%" mask="url(#tutMask'+i+')"/></svg>');
+    ['wheel','touchmove'].forEach(ev=>t.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
+  });
+  function tutUnlock(){document.documentElement.style.overflow='';document.body.style.overflow='';if(tutBase){tutBase.style.overflow='';tutBase.scrollTop=0;tutBase=null}}
   function tutPlace(){
     const t=document.querySelector('.screen.tut.on');
+    if(tutShift&&tutShift.classList.contains('on')&&!(t&&t.dataset.over===tutShift.id)){tutShift.scrollTop=0;tutShift=null}
     if(!t){tutUnlock();return}
+    const T=document.getElementById('toast');if(T)T.classList.remove('on');
     const base=document.getElementById(t.dataset.over);
-    if(tutBase&&tutBase!==base)tutBase.style.overflow='';
+    if(tutBase&&tutBase!==base){tutBase.style.overflow='';tutBase.scrollTop=0}
     if(base){base.scrollTop=0;base.style.overflow='hidden';tutBase=base}
-    if(t.id==='tutorial-3'&&typeof q32Sample==='function')q32Sample();
-    const el=document.querySelector(t.dataset.target),dev=document.querySelector('.device');if(!el||!dev)return;
-    document.documentElement.style.overflow='';document.body.style.overflow='';
-    let r=el.getBoundingClientRect();
-    if(r.bottom>innerHeight)window.scrollBy(0,r.bottom-innerHeight+8);
-    r=el.getBoundingClientRect();if(r.top<0)window.scrollBy(0,r.top-8);
-    document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden';
-    const d=dev.getBoundingClientRect();r=el.getBoundingClientRect();const pad=6,gap=12;
-    const spot=t.querySelector('.tut-spot'),card=t.querySelector('.tut-card');
-    Object.assign(spot.style,{left:(r.left-d.left-pad)+'px',top:(r.top-d.top-pad)+'px',width:(r.width+pad*2)+'px',height:(r.height+pad*2)+'px'});
-    const visTop=Math.max(0,-d.top)+8,visBot=Math.min(d.height,innerHeight-d.top)-8,ch=card.offsetHeight;
-    const below=r.bottom-d.top+pad+gap,above=r.top-d.top-pad-gap-ch;
-    let top=t.dataset.place==='above'?above:below;
-    if(top+ch>visBot)top=above>=visTop?above:visBot-ch;
-    if(top<visTop)top=below+ch<=visBot?below:visTop;
-    card.style.bottom='auto';card.style.top=top+'px';
+    if(t.id==='tutorial-3'&&typeof q32Sample==='function')q32Sample(0);
+    window.scrollTo(0,0);document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden';
+    const el=document.querySelector(t.dataset.target);if(!el)return;
+    const card=t.querySelector('.tut-card'),arrow=t.querySelector('.tut-arrow'),ch=card.offsetHeight;
+    {const tr0=t.getBoundingClientRect(),r0=el.getBoundingClientRect();const need=r0.bottom-tr0.top+20+ch-(tr0.height-12);if(t.dataset.place==='below'&&need>0&&base){base.scrollTop+=Math.min(need,r0.top-tr0.top-12);tutShift=base}}
+    const tr=t.getBoundingClientRect(),r=el.getBoundingClientRect(),W=tr.width,H=tr.height,pad=6,gap=14,edge=8;
+    const x=Math.max(edge,r.left-tr.left-pad),y=Math.max(edge,r.top-tr.top-pad);
+    const w=Math.min(W-edge,r.right-tr.left+pad)-x,hh=Math.min(H-edge,r.bottom-tr.top+pad)-y;
+    const hole=t.querySelector('.hole');hole.setAttribute('x',x);hole.setAttribute('y',y);hole.setAttribute('width',w);hole.setAttribute('height',hh);
+    Object.assign(t.querySelector('.tut-ring').style,{left:x+'px',top:y+'px',width:w+'px',height:hh+'px'});
+    const below=y+hh+gap,above=y-gap-ch;
+    let top=t.dataset.place==='above'?above:below,dir=t.dataset.place==='above'?'down':'up';
+    if(dir==='up'&&top+ch>H-12){if(above>=12){top=above;dir='down'}else{top=H-12-ch;dir=''}}
+    if(dir==='down'&&top<12){if(below+ch<=H-12){top=below;dir='up'}else{top=12;dir=''}}
+    card.style.top=top+'px';card.style.bottom='auto';
+    const ax=Math.min(Math.max(x+w/2-16-8,18),W-32-34);
+    arrow.hidden=!dir;arrow.style.left=ax+'px';arrow.style.top=dir==='up'?'-7px':'auto';arrow.style.bottom=dir==='down'?'-7px':'auto';
   }
-  document.querySelectorAll('.screen.tut').forEach(t=>{['wheel','touchmove'].forEach(ev=>t.addEventListener(ev,e=>{if(!e.target.closest('.tut-card'))e.preventDefault()},{passive:false}))});
   addEventListener('hashchange',()=>setTimeout(tutPlace,30));addEventListener('load',()=>setTimeout(tutPlace,30));addEventListener('resize',tutPlace);
 }
 </script>

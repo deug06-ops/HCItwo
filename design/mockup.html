@@ -31,7 +31,7 @@ a.card:active{background:#FBF8FC}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:13px;color:var(--text);display:inline-flex;align-items:center;cursor:pointer}
 .chip.on{background:var(--grad);border-color:transparent;color:var(--on-grad);font-weight:800}
-.badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:700;background:var(--main-soft);color:var(--main)}
+.badge{display:inline-flex;align-items:center;flex-shrink:0;white-space:nowrap;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:700;background:var(--main-soft);color:var(--main)}
 .badge.ok{background:var(--accent-soft);color:var(--accent)}
 .badge.peer{background:var(--peer-soft);color:var(--peer)}
 .badge.mute{background:var(--mute);color:var(--sub)}
@@ -898,7 +898,7 @@ button,a{touch-action:manipulation}
     <h1 class="h2" style="min-height:44px;display:flex;align-items:center">마이페이지</h1>
     <div class="card" style="flex-direction:row;align-items:center;gap:14px">
       <span style="width:52px;height:52px;border-radius:50%;background:var(--grad);flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--on-grad)"><svg class="ico" viewBox="0 0 24 24" style="width:24px;height:24px"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>
-      <div style="display:flex;flex-direction:column;gap:4px;flex:1"><b style="font-size:17px">익명</b><span class="meta" id="m60Age">만 14~18세 · 본인인증 완료</span></div>
+      <div style="display:flex;flex-direction:column;gap:4px;flex:1"><b style="font-size:17px">익명</b><span class="meta" id="m60Age">만 14~18세<br>본인인증 완료</span></div>
       <a href="#my-info" class="meta" style="min-height:44px;display:flex;align-items:center;gap:2px">내 정보<svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px;color:var(--faint)"><path d="M9 18l6-6-6-6"/></svg></a>
     </div>
     <div class="grid2" style="grid-template-columns:repeat(3,1fr)">
@@ -1024,7 +1024,7 @@ function q30Seg(){document.getElementById('q30Seg').innerHTML=['14-18','19+'].ma
 function q30Tab(k){if(k==='19+'&&APP.age==='14-18'){toast('만 19세 이상만 들어갈 수 있어요');return}q30Cur=k;q30Seg()}
 function q30Fab(){if(APP.age==='19+'&&q30Cur==='14-18'){toast('만 14~18세 커뮤니티에는 답변만 남길 수 있어요. 질문은 만 19세 이상 탭에 올려 주세요');q30Cur='19+';q30Seg();return false}return true}
 function setAge(g){APP.age=g;q30Cur=g;const L=AGEL[g];
-  document.getElementById('m60Age').textContent=L+' · 본인인증 완료';document.getElementById('m64Age').textContent=L;
+  document.getElementById('m60Age').innerHTML=L+'<br>본인인증 완료';document.getElementById('m64Age').textContent=L;
   document.getElementById('m64Where').textContent=g==='19+'?'만 19세 이상 · 만 14~18세(답변만)':'만 14~18세 커뮤니티';
   document.getElementById('q31Note').textContent=L+' 커뮤니티에 익명으로 올라가요. 이름은 공개되지 않으니 편하게 적어주세요.';
   APP.posts=[g==='19+'?{cat:'연애·관계',text:'사귄 지 1년 됐는데 스킨십 속도가 서로 달라서 고민이에요.',time:'3시간 전',sample:true,idx:5,age:'19+',c:3}:{cat:'생리·생리통',text:'생리 주기가 갑자기 불규칙해졌는데, 다들 이런 적 있어요?',time:'3시간 전',sample:true,idx:0,age:'14-18',c:3}];
@@ -1188,7 +1188,7 @@ openArt("생리 주기, 왜 매달 조금씩 다를까?");
   Q50W.sort((a,b)=>a.w.localeCompare(b.w,'ko'));
   document.getElementById('q50Tabs').innerHTML=['전체','생리','피임','임신','몸','관계'].map((t,i)=>'<button class="chip'+(i?'':' on')+'" onclick="q50Tab(this)">'+t+'</button>').join('');
   const q50Chev='<svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px;color:var(--faint);flex-shrink:0"><path d="M9 18l6-6-6-6"/></svg>';
-  document.getElementById('q50List').innerHTML=Q50W.map((x,i)=>'<div class="card q50c" data-i="'+i+'" role="button" tabindex="0" onclick="q50Open('+i+')" onkeydown="if(event.key===\'Enter\')q50Open('+i+')" style="flex-direction:row;align-items:flex-start;gap:12px"><span class="q50tile" style="background:'+Q50T[x.c]+'">'+q50Obj(x.w)+'</span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:center;gap:8px;min-height:24px"><b style="font-size:17px">'+x.w+'</b>'+(x.a?'<span class="meta">'+x.a+'</span>':'')+'<span class="badge '+Q50C[x.c]+'" style="margin-left:auto">'+x.c+'</span>'+q50Chev+'</div><p class="body" style="font-size:14px;color:var(--sub)">'+x.s+'</p></div></div>').join('');
+  document.getElementById('q50List').innerHTML=Q50W.map((x,i)=>'<div class="card q50c" data-i="'+i+'" role="button" tabindex="0" onclick="q50Open('+i+')" onkeydown="if(event.key===\'Enter\')q50Open('+i+')" style="flex-direction:row;align-items:flex-start;gap:12px"><span class="q50tile" style="background:'+Q50T[x.c]+'">'+q50Obj(x.w)+'</span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:center;gap:8px;min-height:24px"><b style="font-size:17px;white-space:nowrap;flex-shrink:0">'+x.w+'</b>'+(x.a?'<span class="meta" style="min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+x.a+'</span>':'')+'<span class="badge '+Q50C[x.c]+'" style="margin-left:auto">'+x.c+'</span>'+q50Chev+'</div><p class="body" style="font-size:14px;color:var(--sub)">'+x.s+'</p></div></div>').join('');
   function q50Tab(b){document.querySelectorAll('#q50Tabs .chip').forEach(c=>c.classList.toggle('on',c===b));q50T=b.textContent;q50Find()}
   function q50Find(){const q=document.getElementById('q50Q').value.trim();let n=0;document.querySelectorAll('#q50List .q50c').forEach(c=>{const x=Q50W[c.dataset.i];const ok=(q50T==='전체'||x.c===q50T)&&(!q||(x.w+' '+x.a+' '+x.s).includes(q));c.hidden=!ok;if(ok)n++});document.getElementById('q50Empty').hidden=n>0;document.getElementById('q50Cnt').textContent='단어 '+n+'개 · 가나다순'}
   function q50Open(i){const x=Q50W[i];if(!x)return;const cat=document.getElementById('q50SCat');cat.textContent=x.c;cat.className='badge '+Q50C[x.c];

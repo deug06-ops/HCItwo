@@ -585,8 +585,7 @@ button,a{touch-action:manipulation}
     <div id="q32List" style="display:flex;flex-direction:column;margin-top:-8px">
     </div>
     <div style="display:flex;flex-direction:column;gap:6px">
-      <div id="q32ReplyBar" hidden style="display:flex;align-items:center;justify-content:space-between;background:var(--main-soft);color:var(--main);border-radius:12px;padding:6px 6px 6px 12px;font-size:13px"><span id="q32ReplyTxt">익명 님의 댓글에 답글 다는 중</span><button class="act" style="min-height:36px" onclick="q32Reply(null)">취소</button></div>
-      <div style="display:flex;gap:8px;align-items:center"><input class="input" id="q32Ctext" placeholder="댓글로 더 물어보기" aria-label="댓글"><button class="btn" style="width:48px;padding:0;flex-shrink:0" aria-label="댓글 보내기" onclick="q32Send()"><svg class="ico" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></div>
+      <div style="display:flex;gap:8px;align-items:center"><input class="input" id="q32Ctext" placeholder="댓글 달기" aria-label="댓글" onkeydown="if(event.key==='Enter'&&!event.isComposing)q32Send()"><button class="btn" style="width:48px;padding:0;flex-shrink:0" aria-label="댓글 보내기" onclick="q32Send()"><svg class="ico" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></div>
       <span class="meta" style="font-size:12px">댓글도 AI 검수를 거쳐 올라가요 · 모두 "익명"으로 보여요</span>
     </div>
   </div>
@@ -596,15 +595,25 @@ button,a{touch-action:manipulation}
   function q32Focus(){document.getElementById('q32Ctext').focus()}
   function q32Count(){document.getElementById('q32Cnt').textContent='댓글 '+q32N;document.getElementById('q32Title').textContent='댓글 '+q32N}
   let q32Target=null;const AV32='<span style="width:28px;height:28px;border-radius:50%;background:var(--ph);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg class="ico" viewBox="0 0 24 24" style="width:14px;height:14px;color:var(--sub)"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>';
-  function q32Reply(b){q32Target=null;if(b){const c=b.closest('.q32c');q32Target=c&&c.classList.contains('q32r')?c.__parent:c}const bar=document.getElementById('q32ReplyBar'),t=document.getElementById('q32Ctext');bar.hidden=!q32Target;t.placeholder=q32Target?'답글 달기':'댓글로 더 물어보기';if(q32Target){const bd=q32Target.querySelector('.badge');document.getElementById('q32ReplyTxt').textContent='익명'+(bd?'('+bd.textContent+')':'')+' 님의 댓글에 답글 다는 중';t.focus()}}
-  function q32Send(){const t=document.getElementById('q32Ctext');const v=t.value.trim();if(!v){toast('댓글 내용을 적어주세요');return}
-    const reply=!!q32Target,d=document.createElement('div');d.className='q32c q32new'+(reply?' q32r':'');
+  function q32Last(t){let a=t;while(a.nextElementSibling&&a.nextElementSibling.__parent===t)a=a.nextElementSibling;return a}
+  function q32Reply(b){const old=document.getElementById('q32Inline');const prev=old&&old.__for;if(old)old.remove();q32Target=null;if(!b)return;
+    const c=b.closest('.q32c');const t=c&&c.classList.contains('q32r')?c.__parent:c;if(!t||t===prev)return;q32Target=t;
+    const bd=t.querySelector('.badge'),who='익명'+(bd?'('+bd.textContent+')':'');
+    const box=document.createElement('div');box.id='q32Inline';box.__for=t;box.style.cssText='display:flex;flex-direction:column;gap:6px;padding:8px 0 12px 42px;border-bottom:1px solid var(--line)';
+    box.innerHTML='<div style="display:flex;gap:8px;align-items:center"><span style="color:var(--faint);font-size:13px;margin-left:-18px">↳</span><input class="input" id="q32Rtext" style="min-height:44px;padding:8px 12px" aria-label="답글"><button class="btn" style="width:44px;min-height:44px;padding:0;flex-shrink:0" aria-label="답글 보내기" onclick="q32SendReply()"><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></div><div style="display:flex;align-items:center;justify-content:space-between"><span class="meta" style="font-size:12px"></span><button class="act" style="min-height:36px;white-space:nowrap" onclick="q32Reply(null)">취소</button></div>';
+    const inp=box.querySelector('input');inp.placeholder='답글 달기';box.querySelector('.meta').textContent=who+' 님에게 답글';
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)q32SendReply()});
+    q32Last(t).after(box);inp.focus({preventScroll:true});box.scrollIntoView({block:'nearest',behavior:'smooth'})}
+  function q32Make(v,reply){const d=document.createElement('div');d.className='q32c q32new'+(reply?' q32r':'');
     d.style.cssText=reply?'display:flex;gap:8px;padding:10px 0 10px 42px;border-bottom:1px solid var(--line)':'display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)';
-    d.innerHTML=(reply?'<span style="color:var(--faint);font-size:13px;margin-left:-18px">↳</span>'+AV32:AV32.replace(/28px/g,'32px'))+'<div style="flex:1;display:flex;flex-direction:column;gap:4px"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><b style="font-size:14px">익명</b><span class="badge" style="background:var(--grad);color:var(--on-grad)">작성자</span><span class="meta" style="font-size:12px">방금</span><span class="badge mute" style="height:20px;font-size:11.5px">AI 검수 중</span></div><p class="body" style="font-size:15px"></p>'+(reply?'':'<div style="display:flex;margin-left:-10px"><button class="act" onclick="q32Reply(this)">답글</button></div>')+'</div>';
-    d.querySelector('p').textContent=v;const list=document.getElementById('q32List');
-    if(reply){d.__parent=q32Target;let after=q32Target;while(after.nextElementSibling&&after.nextElementSibling.__parent===q32Target)after=after.nextElementSibling;after.after(d)}else list.appendChild(d);
+    d.innerHTML=(reply?'<span style="color:var(--faint);font-size:13px;margin-left:-18px">↳</span>'+AV32:AV32.replace(/28px/g,'32px'))+'<div style="flex:1;display:flex;flex-direction:column;gap:4px"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><b style="font-size:14px">익명</b><span class="badge" style="background:var(--grad);color:var(--on-grad)">작성자</span><span class="meta" style="font-size:12px">방금</span><span class="badge mute" style="height:20px;font-size:11.5px">AI 검수 중</span></div><p class="body" style="font-size:15px"></p><div style="display:flex;margin-left:-10px"><button class="act" onclick="q32Reply(this)">답글</button></div></div>';
+    d.querySelector('p').textContent=v;return d}
+  function q32SendReply(){const inp=document.getElementById('q32Rtext'),t=q32Target;if(!inp||!t)return;const v=inp.value.trim();if(!v){toast('답글 내용을 적어주세요');inp.focus();return}
+    const d=q32Make(v,true);d.__parent=t;q32Last(t).after(d);q32Reply(null);q32N++;q32Count();toast('답글을 남겼어요. AI 검수 중이에요')}
+  function q32Send(){const t=document.getElementById('q32Ctext');const v=t.value.trim();if(!v){toast('댓글 내용을 적어주세요');return}
+    const list=document.getElementById('q32List');list.appendChild(q32Make(v,false));
     list.hidden=false;document.getElementById('q32Wait').hidden=true;
-    t.value='';q32N++;q32Count();q32Reply(null);toast(reply?'답글을 남겼어요. AI 검수 중이에요':'댓글을 남겼어요. AI 검수 중이에요')}
+    t.value='';q32N++;q32Count();toast('댓글을 남겼어요. AI 검수 중이에요')}
   const Q32P=[
    {cat:'생리·생리통',meta:'만 14~18세 · 3시간 전',like:8,body:'생리 주기가 갑자기 불규칙해졌는데, 다들 이런 적 있어요? 시험 기간 끝나고부터 2주나 늦어져서 걱정돼요.',cm:[
      ['s','2시간 전',12,'저도 시험 기간에 그랬어요. 스트레스 받으면 주기가 밀리더라고요. 저는 생리 앱에 기록해두니까 덜 불안했어요.'],

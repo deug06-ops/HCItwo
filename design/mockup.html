@@ -669,7 +669,7 @@ button,a{touch-action:manipulation}
      ['a','1일 전',12,'생리 주기랑 평소 불편한 증상을 메모해 가면 좋아요. 자궁경부암 검사도 같이 물어보세요.'],
      ['a','20시간 전',8,'저는 여자 선생님 계신 곳으로 골랐더니 마음이 편했어요.'],
      ['a','18시간 전',4,'처음이라 긴장했는데 생각보다 금방 끝났어요. 응원해요!']]}];
-  const Q32B={a:['만 19세 이상',''],s:['만 19세 이상 선배',''],p:['만 14~18세','background:var(--peer-soft);color:var(--peer)'],w:['작성자','background:var(--grad);color:var(--on-grad)']};
+  const Q32B={a:['만 19세 이상',''],s:['만 19세 이상 언니',''],p:['만 14~18세','background:var(--peer-soft);color:var(--peer)'],w:['작성자','background:var(--grad);color:var(--on-grad)']};
   function q32Comments(cm){document.getElementById('q32List').innerHTML=cm.map(c=>'<div class="q32c q32s" style="display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)">'+AV32.replace(/28px/g,'32px')+'<div style="flex:1;display:flex;flex-direction:column;gap:4px"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><b style="font-size:14px">익명</b><span class="badge" style="'+Q32B[c[0]][1]+'">'+Q32B[c[0]][0]+'</span><span class="meta" style="font-size:12px">'+c[1]+'</span><span class="badge ok" style="height:20px;font-size:11.5px">AI 검수완료</span></div><p class="body" style="font-size:15px">'+c[3]+'</p><div style="display:flex;margin-left:-10px"><button class="act" onclick="q32Like(this,'+c[2]+')">♡ 좋아요 '+c[2]+'</button><button class="act" onclick="q32Reply(this)">답글</button></div></div></div>').join('')}
   const q32Orig={};
   function q32Keep(){['q32Meta','q32Cat','q32Body'].forEach(i=>{if(!(i in q32Orig))q32Orig[i]=document.getElementById(i).textContent})}

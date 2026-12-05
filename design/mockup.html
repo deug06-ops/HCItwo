@@ -1059,7 +1059,8 @@ openArt("생리 주기, 왜 매달 조금씩 다를까?");
     const card=t.querySelector('.tut-card'),arrow=t.querySelector('.tut-arrow'),ch=card.offsetHeight;
     {const tr0=t.getBoundingClientRect(),r0=el.getBoundingClientRect();const need=r0.bottom-tr0.top+20+ch-(tr0.height-12);if(t.dataset.place==='below'&&need>0&&base){base.scrollTop+=Math.min(need,r0.top-tr0.top-12);tutShift=base}}
     const tr=t.getBoundingClientRect(),r=el.getBoundingClientRect(),W=tr.width,H=tr.height,pad=6,gap=14,edge=8;
-    const x=Math.max(edge,r.left-tr.left-pad),y=Math.max(edge,r.top-tr.top-pad);
+    const padT=el.classList.contains('tabbar')?0:pad;
+    const x=Math.max(edge,r.left-tr.left-pad),y=Math.max(edge,r.top-tr.top-padT);
     const w=Math.min(W-edge,r.right-tr.left+pad)-x,hh=Math.min(H-edge,r.bottom-tr.top+pad)-y;
     const hole=t.querySelector('.hole');hole.setAttribute('x',x);hole.setAttribute('y',y);hole.setAttribute('width',w);hole.setAttribute('height',hh);
     Object.assign(t.querySelector('.tut-ring').style,{left:x+'px',top:y+'px',width:w+'px',height:hh+'px'});

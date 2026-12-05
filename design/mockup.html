@@ -152,6 +152,7 @@ button,a{touch-action:manipulation}
 .q50s{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:rgba(43,34,54,.45);display:none;align-items:flex-end;z-index:7}
 .q50s.on{display:flex}
 .q50s .sheet-box{max-height:86dvh;overflow-y:auto;gap:14px}
+.sheet-box{overscroll-behavior:contain;will-change:transform}
 .q50pts{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
 .q50pts li{display:flex;gap:8px;font-size:15px;line-height:1.6}
 .q50pts li:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--main);flex-shrink:0;margin-top:10px}
@@ -1101,4 +1102,28 @@ document.addEventListener("click",e=>{const a=e.target.closest("a.back");if(!a)r
 function show(){const id=decodeURIComponent(location.hash.slice(1));const t=S.find(s=>s.id===id)||S.find(s=>s.id==="splash")||S[0];if(window.__back)window.__back=false;else if(!NOSTACK.includes(t.id)&&NAV[NAV.length-1]!==t.id)NAV.push(t.id);const base=t.dataset.over&&S.find(s=>s.id===t.dataset.over);S.forEach(s=>s.classList.toggle("on",s===t||s===base));window.scrollTo(0,0)}
 try{if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(e){}
 addEventListener("hashchange",show);show();
-</script></body></html>
+</script><script>
+{
+  function sheetSwipe(box,close){
+    if(!box)return;const bg=box.parentElement;let y0=null,dy=0,t0=0,drag=false,eat=false;
+    const reset=()=>{box.style.transition='';box.style.transform='';bg.style.backgroundColor=''};
+    const start=y=>{if(box.scrollTop>0){y0=null;return}y0=y;dy=0;t0=Date.now();drag=false};
+    const move=(y,e)=>{if(y0===null)return;dy=y-y0;
+      if(!drag){if(dy>6&&box.scrollTop<=0){drag=true;box.style.transition='none'}else if(dy<-6){y0=null;return}else return}
+      if(e.cancelable)e.preventDefault();const d=Math.max(0,dy);box.style.transform='translateY('+d+'px)';bg.style.backgroundColor='rgba(43,34,54,'+(0.45*Math.max(0,1-d/box.offsetHeight)).toFixed(3)+')'};
+    const end=()=>{if(y0===null)return;y0=null;if(!drag)return;drag=false;eat=true;setTimeout(()=>eat=false,50);
+      const v=dy/Math.max(1,Date.now()-t0);box.style.transition='transform .22s ease-out';
+      if(dy>Math.min(140,box.offsetHeight*.3)||(v>.6&&dy>30)){box.style.transform='translateY(100%)';setTimeout(()=>{close();reset()},210)}
+      else{box.style.transform='';bg.style.backgroundColor='';setTimeout(()=>{box.style.transition=''},230)}};
+    box.addEventListener('touchstart',e=>start(e.touches[0].clientY),{passive:true});
+    box.addEventListener('touchmove',e=>move(e.touches[0].clientY,e),{passive:false});
+    box.addEventListener('touchend',end);box.addEventListener('touchcancel',end);
+    box.addEventListener('mousedown',e=>{if(e.button||e.target.closest('button,a,input'))return;start(e.clientY);
+      const mm=ev=>move(ev.clientY,ev),mu=()=>{end();removeEventListener('mousemove',mm);removeEventListener('mouseup',mu)};addEventListener('mousemove',mm);addEventListener('mouseup',mu)});
+    bg.addEventListener('click',e=>{if(eat){e.stopPropagation();e.preventDefault()}},true);
+  }
+  sheetSwipe(document.querySelector('#q50Sheet .sheet-box'),()=>q50Close());
+  sheetSwipe(document.querySelector('[id="term"] .sheet-box'),()=>{location.hash='onni-ai'});
+}
+</script>
+</body></html>
